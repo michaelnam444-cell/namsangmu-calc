@@ -3,989 +3,327 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>F&B 오픈 코디네이터 남상무팀 | 자가진단 계산기 v3</title>
-<meta name="description" content="폐업·양도·업종변경 세 갈래 실수령액과 인테리어 적정 견적을 매장 조건에 맞춰 계산합니다. 중기부·한국부동산원 공표 통계와 2026년 시장 단가 기준. 무료 현장 실측·3D 시안 신청.">
+<title>폐업 말고 방법 찾기 | 남상무팀</title>
+<meta name="description" content="평수와 업종만 고르면 폐업 시 철거비와 업종변경 인테리어 견적을 바로 확인할 수 있어요. 무료 실측·3D 시안 문의.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="F&B 오픈 코디네이터 남상무팀 | 자가진단 계산기">
-<meta property="og:description" content="폐업·양도·업종변경 세 갈래와 인테리어 적정 견적을 조건에 맞춰 계산합니다. 실내건축공사업 면허 보유 (주)심보 시공.">
-<meta property="og:image" content="sample_3d_sian.jpg?v=20261129_2">
+<meta property="og:title" content="폐업 말고, 방법이 있을까요? | 남상무팀">
+<meta property="og:description" content="평수와 업종만 고르면 30초. 폐업 철거비와 업종변경 인테리어 견적을 한눈에.">
+<meta property="og:image" content="calc_hero_char.jpg?v=20261129_1">
+<meta name="theme-color" content="#FFF8F0">
 <style>
   :root{
-    --ink:#11161c;
-    --ink2:#39424d;
-    --muted:#6b7684;
-    --line:#e2e5e9;
-    --line2:#eef0f3;
-    --bg:#f4f5f3;
-    --card:#ffffff;
-    --accent:#14563f;
-    --accent-soft:#eaf2ee;
-    --warn:#a4580c;
-    --warn-soft:#fdf4e9;
-    --danger:#a5231b;
-    --danger-soft:#fbeceb;
-    --ok:#14563f;
-    --ok-soft:#eaf2ee;
-    --radius:16px;
-    --shadow:0 1px 2px rgba(17,22,28,.04), 0 8px 24px -18px rgba(17,22,28,.28);
+    --cream:#FFF8F0;
+    --cream2:#FFF1E2;
+    --card:#FFFFFF;
+    --ink:#352B26;
+    --ink2:#6B5A50;
+    --muted:#9C8B80;
+    --orange:#FF8A3D;
+    --orange-d:#EA6A17;
+    --orange-soft:#FFF0E2;
+    --mint:#35C2A0;
+    --mint-soft:#E6F8F2;
+    --line:#F3E4D6;
+    --radius:26px;
+    --shadow:0 10px 26px -14px rgba(190,120,70,.38);
   }
   *{box-sizing:border-box}
   *[hidden]{display:none!important}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
-    background:var(--bg);
+    background:
+      radial-gradient(120% 60% at 50% 0%, #FFFDFA 0%, var(--cream) 45%, #FFF4E7 100%);
+    background-attachment:fixed;
     color:var(--ink);
-    font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,"Malgun Gothic",sans-serif;
-    font-size:15px;
-    line-height:1.6;
-    letter-spacing:-.01em;
+    font-family:"Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    letter-spacing:-.015em;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
-  h1,h2,h3,p{margin:0}
-  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+  .wrap{max-width:560px;margin:0 auto;padding:14px 16px 40px}
+  h1,h2,p{margin:0}
+  .num{font-variant-numeric:tabular-nums}
 
-  /* header */
-  .hd{padding:6px 2px 18px}
-  .brand{display:flex;align-items:center;gap:11px}
-  .brand-mark{
-    width:38px;height:38px;flex:none;border-radius:11px;
-    background:var(--accent);color:#fff;font-weight:700;font-size:17px;
-    display:flex;align-items:center;justify-content:center;
+  /* ---------- hero ---------- */
+  .hero{margin:0 -4px}
+  .hero-img{
+    display:block;width:100%;height:auto;
+    border-radius:var(--radius);box-shadow:var(--shadow);
   }
-  .brand h1{font-size:16px;font-weight:700;line-height:1.35;letter-spacing:-.02em}
-  .brand-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
-  .lede{margin-top:14px;font-size:14.5px;color:var(--ink2);line-height:1.65}
-  .disclaimer{
-    margin-top:10px;padding:10px 12px;border-left:3px solid var(--line);
-    background:#fff;border-radius:0 8px 8px 0;
-    font-size:12.5px;color:var(--muted);line-height:1.6;
+  .hero h1{
+    margin:18px 2px 0;
+    font-size:26px;line-height:1.32;font-weight:900;letter-spacing:-.04em;
   }
+  .hero h1 em{font-style:normal;color:var(--orange-d)}
+  .hero .sub{margin:7px 2px 0;font-size:15px;color:var(--ink2);font-weight:600}
 
-  /* tabs */
+  /* ---------- tabs ---------- */
   .tabs{
-    display:grid;grid-template-columns:1fr 1fr;gap:4px;
-    background:#e9ebe8;border-radius:13px;padding:4px;margin:18px 0 16px;
+    display:grid;grid-template-columns:1fr 1fr;gap:6px;
+    background:#FFECD9;border-radius:20px;padding:6px;margin:20px 0 14px;
   }
   .tab{
     appearance:none;border:0;background:transparent;cursor:pointer;
-    padding:11px 6px;border-radius:10px;font:inherit;font-weight:600;font-size:14px;
-    color:#54606c;line-height:1.3;transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+    padding:14px 6px;border-radius:15px;font:inherit;font-weight:800;font-size:15.5px;
+    color:#A9805F;letter-spacing:-.02em;
+    transition:background .15s ease,color .15s ease,box-shadow .15s ease;
   }
-  .tab.is-active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(17,22,28,.09)}
+  .tab.is-active{background:#fff;color:var(--orange-d);box-shadow:0 3px 10px -4px rgba(190,120,70,.5)}
 
-  /* panels + cards */
+  /* ---------- card ---------- */
   .panel{display:none}
-  .panel.is-active{display:block}
+  .panel.is-active{display:block;animation:pop .28s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px 16px;box-shadow:var(--shadow);margin-bottom:14px;
+    padding:20px 18px;box-shadow:var(--shadow);
   }
-  .card-h{font-size:15px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .card-h .hint{font-size:12px;font-weight:500;color:var(--muted)}
-  .card-sub{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.6}
+  .card + .card{margin-top:14px}
+  .q{
+    font-size:17px;font-weight:900;letter-spacing:-.03em;
+    display:flex;align-items:center;gap:8px;margin-bottom:12px;
+  }
+  .q .step{
+    flex:none;width:24px;height:24px;border-radius:50%;
+    background:var(--orange);color:#fff;font-size:13px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;
+  }
 
-  /* form */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-  .field.full{grid-column:1/-1}
-  .field > span,.field > label{font-size:12.5px;font-weight:600;color:var(--ink2)}
-  .field .sub{font-size:11.5px;color:var(--muted);font-weight:500}
-  .rate-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:1px}
-  .rate-chip{
-    appearance:none;border:1px solid var(--line);background:#fbfbfa;color:#54606c;
-    font:inherit;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:9px;
-    cursor:pointer;line-height:1;letter-spacing:-.01em;
+  /* ---------- chips ---------- */
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .chip{
+    appearance:none;cursor:pointer;font:inherit;
+    padding:15px 8px;border-radius:17px;
+    border:2px solid var(--line);background:#FFFCF8;
+    font-size:15.5px;font-weight:800;color:var(--ink2);letter-spacing:-.02em;
+    transition:all .14s ease;
   }
-  .rate-chip:hover{border-color:#c3c9c4}
-  .rate-chip.is-on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
-  input,select{
-    width:100%;font:inherit;font-size:15px;color:var(--ink);
-    background:#fbfbfa;border:1px solid var(--line);border-radius:10px;
-    padding:11px 12px;min-height:46px;appearance:none;
+  .chip:active{transform:scale(.97)}
+  .chip.is-on{
+    border-color:var(--orange);background:var(--orange-soft);
+    color:var(--orange-d);box-shadow:0 4px 12px -8px rgba(234,106,23,.6);
   }
-  select{
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%236b7684' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 12px center;padding-right:32px;
-  }
-  input::placeholder{color:#a7aeb7}
-  input:focus,select:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(20,86,63,.10)}
-  .input-unit{position:relative;display:flex;align-items:center}
-  .input-unit input{padding-right:38px;text-align:right}
-  .input-unit input:placeholder-shown{text-align:left;font-size:14px}
-  .input-unit .unit{position:absolute;right:12px;font-size:12.5px;color:var(--muted);pointer-events:none}
 
-  /* result */
-  .result-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
-  .res{position:relative;margin:0}
-  .res.lead{grid-column:1/-1}
-  .res-tag{
-    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;
-    color:#fff;background:var(--accent);border-radius:6px;padding:3px 8px;
+  /* ---------- area ---------- */
+  .area-row{display:flex;align-items:center;justify-content:center;gap:16px;margin:4px 0 6px}
+  .stepbtn{
+    appearance:none;cursor:pointer;flex:none;
+    width:50px;height:50px;border-radius:50%;border:2px solid var(--line);
+    background:#fff;color:var(--orange-d);font-size:24px;font-weight:900;line-height:1;
+    transition:all .14s ease;
   }
-  .res-tag.alt{background:#39424d}
-  .res-title{margin-top:10px;font-size:14px;font-weight:700;color:var(--ink2)}
+  .stepbtn:active{transform:scale(.94);background:var(--orange-soft)}
+  .area-val{
+    display:flex;align-items:baseline;gap:3px;
+    font-size:40px;font-weight:900;letter-spacing:-.05em;color:var(--ink);
+    min-width:130px;justify-content:center;
+  }
+  .area-val .u{font-size:19px;font-weight:800;color:var(--ink2)}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:2px 0 0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:10px;border-radius:99px;
+    background:linear-gradient(90deg,var(--orange) var(--fill,25%),#FFEDDC var(--fill,25%));
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:30px;height:30px;border-radius:50%;
+    background:#fff;border:4px solid var(--orange);margin-top:-10px;
+    box-shadow:0 3px 8px -2px rgba(190,120,70,.5);
+  }
+  input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:#FFEDDC}
+  input[type=range]::-moz-range-progress{height:10px;border-radius:99px;background:var(--orange)}
+  input[type=range]::-moz-range-thumb{
+    width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--orange);
+  }
+
+  /* ---------- result ---------- */
+  .res{
+    background:linear-gradient(165deg,#FFF7EE 0%,#FFFFFF 72%);
+    border:2px solid #FFE3CB;border-radius:var(--radius);
+    padding:22px 18px 18px;box-shadow:var(--shadow);text-align:center;
+  }
+  .res .label{
+    display:inline-block;padding:6px 14px;border-radius:99px;
+    background:var(--orange-soft);color:var(--orange-d);
+    font-size:13.5px;font-weight:900;letter-spacing:-.02em;
+  }
   .big{
-    margin-top:6px;font-size:29px;font-weight:700;letter-spacing:-.03em;line-height:1.22;
-    color:var(--ink);word-break:keep-all;
+    margin-top:12px;display:flex;align-items:baseline;justify-content:center;gap:4px;
+    font-size:clamp(40px,12.5vw,54px);font-weight:900;letter-spacing:-.055em;
+    color:var(--orange-d);line-height:1.1;
   }
-  .big .small{font-size:16px;font-weight:600;color:var(--ink2);letter-spacing:-.01em}
-  .big.todo{font-size:21px;line-height:1.4;color:var(--ink2);letter-spacing:-.02em}
-  .big-caption{margin-top:4px;font-size:12.5px;color:var(--muted)}
-  .micro{margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.55}
-  .rows{margin-top:14px;border-top:1px solid var(--line2)}
-  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line2);align-items:baseline}
-  .row:last-child{border-bottom:0}
-  .row .k{font-size:13px;color:var(--ink2);min-width:0}
-  .row .k small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px;line-height:1.45}
-  .row .v{font-size:14px;font-weight:600;text-align:right;white-space:nowrap}
-  .row .v.neg{color:var(--danger)}
-  .row .v.soft{font-weight:600;color:var(--muted);font-size:13px;white-space:normal;text-align:right}
-  .row .v.hl{color:var(--accent);font-weight:700}
-  .row .v.hl.neg{color:var(--danger)}
-  .bar{height:7px;border-radius:99px;background:#eceeeb;margin-top:12px;overflow:hidden;display:flex}
-  .bar i{display:block;height:100%}
-  .bar i.a{background:var(--accent)}
-  .bar i.b{background:#c9cdd3}
-  .bar-legend{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
-
-  .note{
-    margin-top:12px;padding:11px 12px;border-radius:10px;background:#f7f8f6;
-    font-size:12.5px;color:var(--ink2);line-height:1.62;
+  .big .u{font-size:.42em;font-weight:900;letter-spacing:-.03em}
+  .res .cap{margin-top:6px;font-size:14.5px;font-weight:700;color:var(--ink2)}
+  .tip{
+    margin-top:16px;padding:12px 14px;border-radius:16px;
+    background:var(--mint-soft);color:#177257;
+    font-size:14.5px;font-weight:800;line-height:1.55;letter-spacing:-.02em;
+    text-align:left;
   }
-  .note b{font-weight:700}
-  .note.warn{background:var(--warn-soft);color:#7a4108}
-  .note.danger{background:var(--danger-soft);color:#7d201a}
-  .note.ok{background:var(--ok-soft);color:#123f2f}
-  .note + .note{margin-top:8px}
+  .tip b{color:#0F6250}
 
-  .gate{
-    margin-top:14px;padding:13px 13px;border-radius:12px;
-    background:var(--accent-soft);color:#123f2f;
-    font-size:13px;line-height:1.62;
+  /* ---------- cta ---------- */
+  .cta{
+    margin-top:18px;padding:24px 20px;border-radius:var(--radius);text-align:center;
+    background:linear-gradient(140deg,#FFA15A 0%,#FF7B2E 100%);
+    box-shadow:0 14px 30px -18px rgba(234,106,23,.9);
   }
-  .gate b{font-weight:700}
-
-  .parts{margin-top:14px;padding:12px 13px;border-radius:12px;background:#f7f8f6}
-  .parts .t{font-size:12px;font-weight:700;color:var(--ink2)}
-  .p-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink2);margin-top:7px;align-items:baseline}
-  .p-row b{font-weight:700;white-space:nowrap}
-  .p-note{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.55}
-
-  /* compare */
-  .cmp{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
-  .cmp-item{background:#f7f8f6;border-radius:11px;padding:12px}
-  .cmp-item.is-best{background:var(--accent-soft)}
-  .cmp-item .t{font-size:12px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  .cmp-item .when{flex:none;font-size:10.5px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
-  .cmp-item.is-best .when{border-color:#cddfd4;color:var(--accent)}
-  .cmp-item .v{font-size:19px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
-  .cmp-item .v.soft{font-size:14px;font-weight:600;color:var(--ink2)}
-  .cmp-item .d{font-size:11.5px;color:var(--muted);margin-top:2px}
-  .cmp-item .d2{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5;border-top:1px solid rgba(17,22,28,.06);padding-top:5px}
-  .cmp-item .d3{font-size:11.5px;color:var(--accent);font-weight:600;margin-top:4px;line-height:1.5;word-break:keep-all}
-
-  /* cta */
-  .cta{background:#fff;border:1px solid var(--accent);border-radius:var(--radius);padding:18px 16px;margin-bottom:14px;box-shadow:var(--shadow)}
-  .cta h2{font-size:15.5px;font-weight:700;letter-spacing:-.02em;line-height:1.45}
-  .cta p{margin-top:6px;font-size:13px;color:var(--muted);line-height:1.6}
-  .cta .grid{margin-top:14px}
+  .cta .t{font-size:20px;font-weight:900;line-height:1.4;color:#fff;letter-spacing:-.03em}
   .btn{
-    display:block;width:100%;margin-top:14px;appearance:none;border:0;cursor:pointer;
-    background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:15px;
-    padding:14px 16px;border-radius:11px;letter-spacing:-.01em;
+    display:block;margin:16px 0 0;padding:18px 20px;border-radius:18px;
+    background:#fff;color:var(--orange-d);text-decoration:none;
+    font-size:18px;font-weight:900;letter-spacing:-.03em;
+    box-shadow:0 8px 18px -12px rgba(120,50,0,.6);
+    transition:transform .14s ease;
   }
-  .btn:hover{background:#0f4532}
-  .btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
-  .btn.ghost:hover{background:var(--accent-soft)}
-  .btn:disabled{opacity:.55;cursor:not-allowed}
-  .linkbtn{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
-  .cta-foot{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .btn:active{transform:scale(.98)}
+  .cta .n{margin-top:10px;font-size:13px;font-weight:700;color:rgba(255,255,255,.92)}
 
-  /* badge */
-  .badge{
-    display:inline-flex;align-items:center;gap:6px;border-radius:99px;
-    padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:-.01em;
+  /* ---------- trust ---------- */
+  .trust{
+    margin-top:14px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius);padding:12px 12px 14px;box-shadow:var(--shadow);
   }
-  .badge .dot{width:7px;height:7px;border-radius:99px;background:currentColor;flex:none}
-  .badge.ok{color:#fff;background:var(--ok)}
-  .badge.warn{color:#fff;background:#b5761a}
-  .badge.danger{color:#fff;background:var(--danger)}
-  .badge.info{color:var(--ink2);background:#eceeeb}
-  .badge-desc{margin-top:9px;font-size:13px;color:var(--ink2);line-height:1.6}
-  .std-label{margin-top:16px;font-size:12.5px;font-weight:600;color:var(--muted)}
-  .diff-line{
-    margin-top:14px;padding:12px 13px;border-radius:11px;background:#f7f8f6;
-    font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--ink);
+  .trust img{display:block;width:100%;height:auto;border-radius:16px}
+  .trust p{
+    margin-top:11px;text-align:center;
+    font-size:14px;font-weight:800;color:var(--ink2);letter-spacing:-.02em;
   }
-  .diff-line .dl-k{display:block;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-bottom:2px}
-  .diff-line.hi{background:var(--warn-soft);color:#7a4108}
-  .diff-line.very{background:var(--danger-soft);color:#7d201a}
-  .diff-line.low{background:var(--warn-soft);color:#7a4108}
-  .diff-line.fit{background:var(--ok-soft);color:#123f2f}
-
-  /* works table */
-  .works{margin-top:14px}
-  .work{display:grid;grid-template-columns:104px 1fr 84px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line2)}
-  .work:last-child{border-bottom:0}
-  .work .n{font-size:12.5px;color:var(--ink2);font-weight:600;line-height:1.35}
-  .work .track{height:9px;border-radius:99px;background:#eef0ed;overflow:hidden}
-  .work .track i{display:block;height:100%;border-radius:99px;background:var(--accent)}
-  .work .m{font-size:12.5px;text-align:right;font-weight:600;white-space:nowrap}
-  .work .m small{display:block;font-size:11px;color:var(--muted);font-weight:500}
-
-  /* checklist */
-  .chk{margin-top:12px;display:flex;flex-direction:column;gap:8px}
-  .chk-item{display:flex;gap:10px;background:#f7f8f6;border-radius:11px;padding:11px 12px;align-items:flex-start}
-  .chk-item .box{
-    width:18px;height:18px;flex:none;border-radius:5px;border:1.5px solid #c3c8ce;background:#fff;margin-top:2px;
+  .fine{
+    margin:18px 6px 0;text-align:center;
+    font-size:12.5px;color:var(--muted);line-height:1.6;
   }
-  .chk-item .c-t{font-size:13px;font-weight:700;color:var(--ink);line-height:1.45}
-  .chk-item .c-d{font-size:12px;color:var(--muted);line-height:1.55;margin-top:3px}
-  .chk-item .tag{
-    display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:var(--accent);
-    background:var(--accent-soft);border-radius:5px;padding:1px 5px;vertical-align:1px;
-  }
-
-  /* sources */
-  details.src{margin-top:14px;border-top:1px solid var(--line2);padding-top:12px}
-  details.src summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--ink2);list-style:none}
-  details.src summary::-webkit-details-marker{display:none}
-  details.src summary::before{content:"＋ ";color:var(--muted)}
-  details.src[open] summary::before{content:"－ "}
-  details.src .src-body{margin-top:9px;font-size:12px;color:var(--muted);line-height:1.7}
-  details.src .src-body b{color:var(--ink2)}
-  details.src .src-body ul{margin:6px 0 0;padding-left:16px}
-  details.src .src-body li{margin-bottom:5px}
-
-  /* footer */
-  .ft{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7}
-  .ft b{color:var(--ink2)}
-
-  /* modal */
-  .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(17,22,28,.45);padding:0}
-  .modal[hidden]{display:none}
-  .modal-card{
-    width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#fff;
-    border-radius:18px 18px 0 0;padding:20px 18px 22px;
-  }
-  .modal-card h3{font-size:16px;font-weight:700;letter-spacing:-.02em}
-  .modal-card .m-sub{margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.6}
-  .modal-card pre{
-    margin:14px 0 0;padding:13px;background:#f7f8f6;border-radius:11px;
-    font-family:inherit;font-size:13px;line-height:1.65;color:var(--ink2);
-    white-space:pre-wrap;word-break:break-word;
-  }
-  .modal-card .m-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-  .modal-card .m-actions .btn{margin-top:0}
-  .copy-msg{margin-top:8px;font-size:12px;color:var(--accent);font-weight:600;min-height:18px}
-
-  /* v3 — 실측 의뢰 CTA */
-  .cta-lead{
-    background:#fff;border:1px solid var(--accent);border-radius:var(--radius);
-    padding:18px 16px 20px;margin:6px 0 14px;box-shadow:var(--shadow);
-  }
-  .cta-kicker{
-    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;
-    color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:4px 10px;
-  }
-  .cta-lead h2{margin-top:11px;font-size:17.5px;font-weight:700;line-height:1.46;letter-spacing:-.02em;word-break:keep-all}
-  .cta-lead .cta-p{margin-top:8px;font-size:13px;color:var(--ink2);line-height:1.66}
-  .cta-fig{margin:14px 0 0}
-  .cta-fig img{
-    display:block;width:100%;height:auto;
-    border-radius:12px;border:1px solid var(--line);background:#fff;
-  }
-  .cta-fig figcaption{margin-top:7px;font-size:11.5px;color:var(--muted);line-height:1.55}
-  .cta-sum{margin-top:14px;padding:12px 13px;border-radius:12px;background:#f7f8f6}
-  .cta-sum-k{font-size:11.5px;font-weight:700;color:var(--muted)}
-  .cta-sum-v{margin-top:4px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5;word-break:keep-all}
-  .cta-sum-note{margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.55}
-  .btn-copy{
-    appearance:none;margin-top:9px;border:1px solid #ccd2d7;background:#fff;color:var(--ink2);
-    font:inherit;font-size:12px;font-weight:700;padding:7px 11px;border-radius:8px;cursor:pointer;line-height:1.2;
-  }
-  .btn-copy:hover{border-color:var(--accent);color:var(--accent)}
-  .cta-copy-msg{margin-top:6px;font-size:11.5px;font-weight:600;color:var(--accent);line-height:1.5}
-  .cta-copy-msg:empty{margin-top:0}
-  .cta-lead .btn{margin-top:16px;display:block;text-align:center;text-decoration:none}
-  .cta-foot2{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.55;text-align:center}
-  .trust{margin-top:18px;border-top:1px solid var(--line2);padding-top:14px}
-  .trust-h{font-size:12.5px;font-weight:700;color:var(--ink2)}
-  .trust-list{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-  .trust-list li{font-size:12.5px;color:var(--ink2);line-height:1.62;background:#f7f8f6;border-radius:10px;padding:10px 12px}
-  .trust-list b{font-weight:700;color:var(--ink)}
-  .cta.secondary{border-color:var(--line);box-shadow:none}
-  .cta.secondary h2{font-size:14px}
-  .cta.secondary .btn{margin-top:12px}
-  .ft-strong{color:var(--ink2)}
-
-  @media (min-width:760px){
-    .wrap{padding:34px 28px 64px}
-    .brand h1{font-size:17px}
-    .lede{font-size:15.5px}
-    .tabs{max-width:520px}
-    .grid{grid-template-columns:repeat(3,1fr);gap:14px}
-    .result-grid{grid-template-columns:1fr 1fr;gap:16px}
-    .cmp{grid-template-columns:1fr 1fr 1fr}
-    .card{padding:22px 20px}
-    .big{font-size:32px}
-    .big.todo{font-size:23px}
-    .modal{align-items:center;padding:24px}
-    .modal-card{border-radius:18px}
-    .work{grid-template-columns:132px 1fr 96px}
-  }
-  @media (max-width:400px){
-    .big{font-size:26px}
-    .big.todo{font-size:19px}
-    .work{grid-template-columns:92px 1fr 74px;gap:8px}
-    .work .n{font-size:12px}
-    .work .m{font-size:12px}
-  }
-  @media (min-width:760px){
-    .cta-lead{padding:24px 22px 24px}
-    .cta-lead h2{font-size:21px}
-    .cta-lead .cta-p{font-size:14px}
-    .cta-sum-v{font-size:15px}
-    .trust-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .trust-list li:last-child{grid-column:1/-1}
-    .cta-foot2{text-align:left}
+  @media (min-width:480px){
+    .hero h1{font-size:29px}
+    .big{font-size:56px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="hd">
-    <div class="brand">
-      <div class="brand-mark">남</div>
-      <div>
-        <h1>F&amp;B 오픈 코디네이터 남상무팀</h1>
-        <p class="brand-sub">실내건축공사업 면허 보유 (주)심보 시공</p>
-      </div>
-    </div>
-    <p class="lede">매장 조건을 그대로 넣으면 <b>① 권리금 받고 양도</b>, <b>② 업종전환·리모델링</b>, <b>③ 지금 철거·폐업</b> 세 갈래의 실수령액과 회수 기간, 인테리어 적정 견적을 조건에 맞춘 단일 금액으로 계산합니다.</p>
-    <p class="disclaimer">결과는 공개 통계와 시장 단가를 근거로 계산한 <b>참고용 추정</b>입니다. 확정 금액은 현장 실측과 임대차 계약 조건에서 정해집니다.</p>
+  <header class="hero">
+    <img class="hero-img" src="calc_hero_char.jpg?v=20261129_1" width="1200" height="600"
+         alt="웃고 있는 사장님과 계산기를 든 오픈 코디네이터 캐릭터" fetchpriority="high">
+    <h1>가게, <em>폐업 말고</em><br>방법이 있을까요?</h1>
+    <p class="sub">평수와 업종만 고르면 30초면 나와요</p>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="계산기 선택">
-    <button class="tab is-active" id="tabbtn-1" role="tab" aria-selected="true" aria-controls="panel-1" data-tab="1">폐업·양도·업종변경 계산기</button>
-    <button class="tab" id="tabbtn-2" role="tab" aria-selected="false" aria-controls="panel-2" data-tab="2">인테리어 적정 견적 계산기</button>
-  </nav>
-
-  <main>
-  <!-- ============================ TAB 1 ============================ -->
-  <section class="panel is-active" id="panel-1" role="tabpanel" aria-labelledby="tabbtn-1">
-
-    <div class="card">
-      <h2 class="card-h">내 매장 조건 <span class="hint">값을 바꾸면 바로 다시 계산됩니다</span></h2>
-      <div class="grid">
-        <label class="field">
-          <span>업종</span>
-          <select id="t1-biz">
-            <option value="general">일반음식점</option>
-            <option value="meat">고기·구이</option>
-            <option value="cafe">카페·디저트</option>
-            <option value="delivery">배달전문</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>매장 평수 <span class="sub">전용면적</span></span>
-          <div class="input-unit"><input id="t1-area" type="number" min="0" step="1" inputmode="decimal" value="15"><span class="unit">평</span></div>
-        </label>
-        <label class="field">
-          <span>상권 등급 <span class="sub">권리금 회수 난이도</span></span>
-          <select id="t1-grade">
-            <option value="a">A급 — 역세권·대로변 1층</option>
-            <option value="b" selected>B급 — 일반 먹자·주거 상권</option>
-            <option value="c">C급 — 골목·이면·2층·지하</option>
-          </select>
-        </label>
-        <label class="field full">
-          <span>매장 주소 <span class="sub">상권·권리금 정밀 산정용</span></span>
-          <input id="t1-addr" type="text" autocomplete="off" value="경기 남양주시 다산동" placeholder="예: 경기 구리시 수택동 ○○번지 또는 동·상호">
-        </label>
-        <label class="field">
-          <span>지역 (시도) <span class="sub">권리금 통계 기준</span></span>
-          <select id="t1-region">
-            <option value="seoul">서울</option>
-            <option value="gyeonggi" selected>경기</option>
-            <option value="incheon">인천</option>
-            <option value="busan">부산</option>
-            <option value="daegu">대구</option>
-            <option value="gwangju">광주</option>
-            <option value="daejeon">대전</option>
-            <option value="ulsan">울산</option>
-            <option value="sejong">세종</option>
-            <option value="gangwon">강원</option>
-            <option value="chungbuk">충북</option>
-            <option value="chungnam">충남</option>
-            <option value="jeonbuk">전북</option>
-            <option value="jeonnam">전남</option>
-            <option value="gyeongbuk">경북</option>
-            <option value="gyeongnam">경남</option>
-            <option value="jeju">제주</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>보증금</span>
-          <div class="input-unit"><input id="t1-deposit" type="number" min="0" step="100" inputmode="numeric" value="3000"><span class="unit">만원</span></div>
-        </label>
-        <label class="field">
-          <span>월세</span>
-          <div class="input-unit"><input id="t1-rent" type="number" min="0" step="10" inputmode="numeric" value="150"><span class="unit">만원</span></div>
-        </label>
-        <label class="field">
-          <span>현재 월매출</span>
-          <div class="input-unit"><input id="t1-sales" type="number" min="0" step="100" inputmode="numeric" value="2500"><span class="unit">만원</span></div>
-        </label>
-        <label class="field">
-          <span>현재 월 영업이익 <span class="sub">알면 입력</span></span>
-          <div class="input-unit"><input id="t1-profit" type="number" step="10" inputmode="numeric" placeholder="적자면 −로"><span class="unit">만원</span></div>
-        </label>
-        <label class="field">
-          <span>업종변경 예상 투자금</span>
-          <div class="input-unit"><input id="t1-invest" type="number" min="0" step="100" inputmode="numeric" value="3500"><span class="unit">만원</span></div>
-        </label>
-        <div class="field full">
-          <label for="t1-convsales">업종전환 후 예상 월매출 <span class="sub" id="conv-mode">현재 월매출 +30% 자동</span></label>
-          <div class="rate-row" role="group" aria-label="예상 매출 상승률">
-            <button type="button" class="rate-chip" data-rate="10">+10%</button>
-            <button type="button" class="rate-chip" data-rate="20">+20%</button>
-            <button type="button" class="rate-chip is-on" data-rate="30" aria-pressed="true">+30%</button>
-            <button type="button" class="rate-chip" data-rate="40">+40%</button>
-            <button type="button" class="rate-chip" data-rate="50">+50%</button>
-          </div>
-          <div class="input-unit"><input id="t1-convsales" type="number" min="0" step="100" inputmode="numeric" value="3250"><span class="unit">만원</span></div>
-        </div>
-      </div>
-      <p class="card-sub">전환 후 예상 영업이익은 <b>예상 월매출 × 이익률</b>로 다시 계산합니다. 현재 영업이익을 넣으면 현재 상태 비교에 쓰고, 그 실적 이익률이 표준보다 높으면 전환 후에도 그 비율을 씁니다. 적자 매장이면 −값을 넣으세요. 업종변경 투자금이 감이 안 오면 <button type="button" class="linkbtn" data-goto="2">인테리어 적정 견적 계산기</button>에서 같은 평수·업종의 적정 견적을 먼저 확인하세요.</p>
-    </div>
-
-    <div class="card">
-      <h2 class="card-h">권리금 조건 <span class="hint">모르면 비워 두세요</span></h2>
-      <div class="grid">
-        <label class="field">
-          <span>희망 권리금 <span class="sub">바닥·시설 포함</span></span>
-          <div class="input-unit"><input id="t1-kw" type="number" min="0" step="100" inputmode="numeric" value="1500" placeholder="모르면 비워 두세요"><span class="unit">만원</span></div>
-        </label>
-        <label class="field">
-          <span>입점 때 낸 권리금 <span class="sub">선택</span></span>
-          <div class="input-unit"><input id="t1-kwbuy" type="number" min="0" step="100" inputmode="numeric" value="2000" placeholder="모르면 비워 두세요"><span class="unit">만원</span></div>
-        </label>
-        <label class="field">
-          <span>시설 경과 연수 <span class="sub">감가 반영</span></span>
-          <select id="t1-age">
-            <option value="u1">1년 미만</option>
-            <option value="a13" selected>1~3년</option>
-            <option value="a35">3~5년</option>
-            <option value="o5">5년 이상</option>
-          </select>
-        </label>
-      </div>
-      <p class="card-sub"><b>희망 권리금</b>은 사장님이 지금 받고 싶은 금액입니다. 비워 두면 억지로 추정하지 않고, 입력하신 주소를 바탕으로 주변 매물·업종·임대 환경을 직접 조사해 <b>적정 권리금</b>을 산정해 드립니다.</p>
-    </div>
-
-    <div class="result-grid">
-      <article class="card res lead" id="res-a">
-        <span class="res-tag">①</span>
-        <p class="res-title">권리금 받고 양도하면</p>
-        <p class="big num" id="a-big">—</p>
-        <p class="big-caption" id="a-cap">보증금 + 순권리금(중개수수료 5% 차감 후)</p>
-        <p class="micro" id="a-ref"></p>
-
-        <div class="rows">
-          <div class="row" id="a-row-kw">
-            <div class="k">희망 권리금<small>사장님이 입력한 금액(바닥·시설 포함)</small></div>
-            <div class="v num" id="a-kw">—</div>
-          </div>
-          <div class="row" id="a-row-fee">
-            <div class="k">중개수수료 참고 5%<small>권리금 중개 관행 3~5% 중 5%로 계산한 가정</small></div>
-            <div class="v num" id="a-fee">—</div>
-          </div>
-          <div class="row" id="a-row-net">
-            <div class="k">순권리금</div>
-            <div class="v num" id="a-net">—</div>
-          </div>
-          <div class="row">
-            <div class="k">임대 보증금<small>권리금과 별개로 돌려받는 돈</small></div>
-            <div class="v num" id="a-dep">—</div>
-          </div>
-          <div class="row" id="a-row-quick">
-            <div class="k">매수자가 없을 때 −40% 양도<small>호가의 60%로 내려앉는 경우(30~50% 감액의 중간)</small></div>
-            <div class="v num" id="a-quick">—</div>
-          </div>
-          <div class="row">
-            <div class="k">적정 권리금<small>입력하신 주소 기준 남상무팀 조사 산정</small></div>
-            <div class="v soft" id="a-fair">주소 조사 후 산정</div>
-          </div>
-        </div>
-
-        <div class="gate" id="a-gate" hidden>
-          <b>희망 권리금 미입력</b><br>
-          입력하신 주소를 바탕으로 주변 업종·매물·임대 환경을 직접 조사해 적정 바닥·시설 권리금을 산정해 드립니다. 위 보증금은 권리금과 별개로 그대로 돌려받는 돈입니다.
-        </div>
-
-        <div class="parts" id="a-parts" hidden>
-          <p class="t">권리금 구성 참고 — 3요소로 나눠 보기</p>
-          <div class="p-row"><span>시설권리금 (잔존 참고)</span><b id="a-fac">—</b></div>
-          <div class="p-row"><span>바닥·영업권리금</span><b id="a-floor">—</b></div>
-          <div class="p-row"><span>영업권리금 참고</span><b id="a-gw">—</b></div>
-          <p class="p-note" id="a-parts-note"></p>
-        </div>
-
-        <p class="micro" id="a-median"></p>
-        <p class="micro" id="a-grade"></p>
-
-        <div class="note warn" id="a-note">
-          <b>권리금은 매수자가 나타나야 실현됩니다.</b> 중기부 2025년 폐업 소상공인 실태조사 기준 평균 회수율은 31.5%(창업 때 1,337만 원 → 폐업 때 422만 원)입니다. 매수자가 안 나타나면 호가 대비 30~50% 깎거나 ③ 철거·폐업으로 내려가야 하고, 그때 권리금은 0원이 됩니다.
-        </div>
-        <div class="note danger" id="a-note-lossy" hidden></div>
-      </article>
-
-      <article class="card res" id="res-b">
-        <span class="res-tag alt">②</span>
-        <p class="res-title">업종전환·리모델링하면</p>
-        <p class="big num" id="b-big">—</p>
-        <p class="big-caption" id="b-cap">투자금을 회수하는 데 걸리는 기간</p>
-        <p class="micro" id="b-ref"></p>
-
-        <div class="rows">
-          <div class="row" id="b-row-cur">
-            <div class="k">현재 월 영업이익<small id="b-cur-sub">—</small></div>
-            <div class="v num" id="b-cur">—</div>
-          </div>
-          <div class="row">
-            <div class="k">전환 후 예상 월 영업이익<small id="b-margin">—</small></div>
-            <div class="v num" id="b-profit">—</div>
-          </div>
-          <div class="row">
-            <div class="k">업종변경 투자금</div>
-            <div class="v num" id="b-invest">—</div>
-          </div>
-          <div class="row">
-            <div class="k">12개월 누적 손익<small>투자금을 뺀 뒤 1년간 남는 금액</small></div>
-            <div class="v num" id="b-year">—</div>
-          </div>
-          <div class="row">
-            <div class="k">보증금 포함 12개월 총액<small>임대 보증금 + 12개월 누적 손익</small></div>
-            <div class="v num" id="b-total12">—</div>
-          </div>
-          <div class="row" id="b-row-real">
-            <div class="k">권리금 포함 실질 가치<small id="b-real-sub">보증금 + 순권리금 + 12개월 누적 손익</small></div>
-            <div class="v num" id="b-real">—</div>
-          </div>
-          <div class="row">
-            <div class="k">월세 손익분기 매출<small>월세만큼의 이익을 내는 최소 매출</small></div>
-            <div class="v num" id="b-bep">—</div>
-          </div>
-        </div>
-
-        <p class="micro" id="b-ref24">—</p>
-        <div class="note" id="b-note">—</div>
-        <div class="note ok" id="b-dep-note">—</div>
-      </article>
-
-      <article class="card res" id="res-c">
-        <span class="res-tag alt">③</span>
-        <p class="res-title">지금 철거·폐업하면</p>
-        <p class="big num" id="c-big">—</p>
-        <p class="big-caption" id="c-cap">보증금에서 원상복구·철거비를 뺀 예상 잔액</p>
-        <p class="micro" id="c-ref"></p>
-
-        <div class="rows">
-          <div class="row">
-            <div class="k">철거·원상복구 예상비<small id="c-per">—</small></div>
-            <div class="v num" id="c-cost">—</div>
-          </div>
-          <div class="row">
-            <div class="k">임대 보증금</div>
-            <div class="v num" id="c-dep">—</div>
-          </div>
-          <div class="row">
-            <div class="k">참고: 폐업 실태조사 평균 점포정리비<small>중기부 2025년 폐업 소상공인 실태조사(1,500명)</small></div>
-            <div class="v num">559만 원</div>
-          </div>
-        </div>
-
-        <div class="bar" aria-hidden="true"><i class="a" id="c-bar-cost" style="width:0"></i><i class="b" id="c-bar-left" style="width:100%"></i></div>
-        <div class="bar-legend"><span>철거·원상복구비</span><span>보증금 잔액</span></div>
-
-        <div class="note" id="c-note-1">
-          <b>정부 점포철거비 지원은 지금 신청할 수 없습니다.</b> 2026년 희망리턴패키지 점포철거비는 최대 600만 원(전용면적 3.3㎡당 20만 원 이내, 부가세 제외)이었고 <b>2026년 10월 21일 18시에 접수 마감</b>됐습니다. 다음 접수는 2027년 1월 공고 예정이며, 요건·한도는 공고문에서 다시 확인해야 합니다. 위 잔액에는 지원금을 넣지 않았습니다.
-        </div>
-        <div class="note" id="c-note-2">
-          <b>보증금 잔액이 달라지는 조건</b> — 임대인과 합의한 원상복구 범위(전 임차인 시설 포함 특약), 미납 관리비·공과금, 폐업 신고·4대보험 정산 시점. 계약서와 입주 당시 사진을 먼저 대조해야 합니다.
-        </div>
-      </article>
-    </div>
-
-    <div class="card">
-      <h2 class="card-h">세 갈래 비교 <span class="hint">보증금 포함 · 12개월(1년) 총액 기준</span></h2>
-      <div class="cmp">
-        <div class="cmp-item" id="cmp-item-a">
-          <div class="t">① 권리금 받고 양도 <span class="when">즉시 실현</span></div>
-          <div class="v num" id="cmp-a">—</div>
-          <div class="d" id="cmp-a-d">보증금 + 순권리금</div>
-          <div class="d2" id="cmp-a-12">감액 −40%로 급히 넘기면 — · 1년 뒤에도 같은 금액, 이후 수익 없음</div>
-        </div>
-        <div class="cmp-item" id="cmp-item-b">
-          <div class="t">② 업종전환 후 운영 <span class="when">12개월</span></div>
-          <div class="v num" id="cmp-b">—</div>
-          <div class="d" id="cmp-b-d">보증금 + 12개월 누적 손익</div>
-          <div class="d3" id="cmp-b-real">권리금 포함 실질 —</div>
-          <div class="d2" id="cmp-b-12">12개월 총액 —</div>
-        </div>
-        <div class="cmp-item" id="cmp-item-c">
-          <div class="t">③ 지금 철거·폐업 <span class="when">즉시 실현</span></div>
-          <div class="v num" id="cmp-c">—</div>
-          <div class="d" id="cmp-c-d">보증금 − 철거비</div>
-          <div class="d2" id="cmp-c-12">1년 뒤에도 같은 금액 · 매장 없음</div>
-        </div>
-      </div>
-      <p class="note" id="cmp-note">—</p>
-    </div>
-
-    <div class="card">
-      <h2 class="card-h">폐업 비용, 실제로는 얼마나 드나</h2>
-      <div class="rows">
-        <div class="row"><div class="k">평균 폐업 비용<small>중기부 실태조사 1,500명 · 중기중앙회 조사 1,749명</small></div><div class="v num">1,286만 / 1,386만 원</div></div>
-        <div class="row"><div class="k">폐업 결심 → 사업자등록 말소<small>같은 조사 · 중기중앙회는 중위 12개월</small></div><div class="v num">7.7개월 / 16.7개월</div></div>
-        <div class="row"><div class="k">폐업 결심 시점 평균 부채</div><div class="v num">8,531만 원</div></div>
-        <div class="row"><div class="k">권리금 회수율<small>창업 때 1,337만 원 → 폐업 때 422만 원</small></div><div class="v num">31.5%</div></div>
-      </div>
-      <p class="card-sub">정리 비용은 철거비만이 아닙니다. 지연되면 임차료와 인건비가 계속 나가고, 중기중앙회 조사에서는 지연에 따른 추가 손실이 평균 1,524만 원으로 집계됐습니다.</p>
-    </div>
-
-    <!-- v3 — 실측 의뢰 CTA (탭 1 · 당근 광고 랜딩) -->
-    <section class="cta-lead" id="cta-1" aria-labelledby="cta1-h">
-      <span class="cta-kicker">무료 현장 실측 · 3D 시안</span>
-      <h2 id="cta1-h">업종변경·리모델링이 유리해 보인다면, 우리 매장 맞춤 무료 실측·3D 시안을 받아보세요.</h2>
-      <p class="cta-p">계산기에 넣은 업종·평수·지역을 그대로 가져갑니다. 현장 실측 뒤 공종별 내역이 있는 견적과 주방 레이아웃·3D 시안을 만들어 드리며, 실측과 시안 비용은 받지 않습니다. 공사는 다른 곳에서 하셔도 됩니다.</p>
-
-      <figure class="cta-fig">
-        <img src="sample_3d_sian.jpg?v=20261129_2" width="1500" height="1727" alt="㈜심보 실제 설계 사례 — 주방·동선 구역 도면(위)과 내부 마감 사진 2컷(아래)" decoding="async">
-        <figcaption>예시 시안 · ㈜심보 실제 설계 사례 — 주방·동선 구역 배치(위)와 내부 마감(아래)입니다. 실제 시안은 매장을 실측한 뒤 새로 그립니다.</figcaption>
-      </figure>
-
-      <div class="cta-sum">
-        <p class="cta-sum-k">신청서에 넣을 내 조건</p>
-        <p class="cta-sum-v" id="cta1-sum">—</p>
-        <button class="btn-copy" type="button" id="cta1-copy">조건 복사</button>
-        <p class="cta-sum-note" id="cta1-note">복사한 내용을 신청서 2번 문항(지역·업종·평수)에 붙여 넣으면 됩니다.</p>
-        <p class="cta-copy-msg" id="cta1-msg"></p>
-      </div>
-
-      <a class="btn" id="cta1-go" href="https://naver.me/5c8YAsaE" target="_blank" rel="noopener">업종변경 무료 실측 의뢰하기</a>
-      <p class="cta-foot2">신청서는 네이버 폼으로 열립니다. 받아 보시고 계약하지 않으셔도 됩니다.</p>
-
-      <div class="trust">
-        <p class="trust-h">이 계산기와 신청을 믿을 수 있는 이유</p>
-        <ul class="trust-list">
-          <li><b>시공 주체</b> — 정식 실내건축공사업 면허를 보유한 <b>㈜심보</b>가 현장 실측과 시공을 직접 맡습니다(업력 22년 · 이성당 등 F&amp;B 시공).</li>
-          <li><b>받는 것</b> — 현장 실측 → 주방 레이아웃·동선 도면 → 3D 시안 → 공종별 내역이 있는 견적. 실측·시안 비용은 받지 않습니다.</li>
-          <li><b>계산 근거</b> — 중기부 「2025년 폐업 소상공인 실태조사」(평균 점포정리비 559만 원), 한국부동산원 상가권리금 실태조사 2025, 중소기업중앙회 「2026 폐업 소상공인 경영실태조사」, 2026년 상가 시공 단가 공개 자료. 항목별 출처는 각 탭 아래 '계산 기준과 출처'에 있습니다.</li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="cta secondary">
-      <h2>계산 결과를 신청서 문안으로 정리해 두기</h2>
-      <p>이름·연락처와 계산 결과 전체를 한 장으로 정리해 복사해 둘 수 있습니다. 위 신청서(네이버 폼)를 열어 두고 붙여 넣어도 됩니다.</p>
-      <form id="form-1" novalidate>
-        <div class="grid">
-          <label class="field"><span>이름</span><input id="f1-name" type="text" autocomplete="name" placeholder="성함"></label>
-          <label class="field"><span>연락처</span><input id="f1-tel" type="tel" inputmode="tel" placeholder="010-0000-0000"></label>
-          <label class="field"><span>지역</span><input id="f1-area" type="text" placeholder="예: 남양주 다산동"></label>
-        </div>
-        <button class="btn ghost" type="submit">신청 내용 정리하기</button>
-        <p class="cta-foot">이 화면은 서버로 전송하지 않습니다. 위 '업종변경 무료 실측 의뢰하기' 버튼으로 신청서에 접수됩니다.</p>
-      </form>
-    </div>
-
-    <details class="src">
-      <summary>이 탭의 계산 기준과 출처</summary>
-      <div class="src-body">
-        <ul>
-          <li><b>철거·원상복구 평당 단가</b> — 2026년 상가 철거·원상복구 시장가 집계: 철거만 평당 8~20만 원, 도장·바닥·천장 복원까지 포함하면 평당 15~35만 원(중심 20~30만 원). 요식업 주방·덕트·방수 복원은 상단. 화면은 업종별 중간 단가(일반 25 · 고기 30 · 카페 22 · 배달 23만 원/평)로 단일 금액을 내고, 하한·상한은 작은 글씨 참고 구간으로만 병기합니다. 정부 지원 단가 상한도 3.3㎡당 20만 원입니다.</li>
-          <li><b>평균 점포정리비 559만 원</b> — 중소벤처기업부 「2025년 폐업 사업자 현황 및 폐업 소상공인 실태조사」(2026.6.30 발표, 최근 1년 내 폐업자 1,500명, 조사 2026.5). 같은 조사 평균 폐업 비용 1,286만 원, 부채 8,531만 원, 결심→말소 7.7개월, 정부 지원 이용 75.5%.</li>
-          <li><b>1,386만 원·16.7개월·추가 손실 1,524만 원</b> — 중소기업중앙회 「2026 폐업 소상공인 경영실태조사」(1,749명, 2026.6~8 조사, 2026.11.17 발표). 표본이 달라 중기부 수치와 기간이 다릅니다.</li>
-          <li><b>업종별 표준 영업이익률 가정</b> — 중기부 「소상공인실태조사」(2023년 기준) 음식점·주점업 연매출 1억 5,600만 원·영업이익 3,300만 원으로 매출 대비 21.2%입니다. 이 값은 사장 인건비를 빼기 전 수치라, 사장 인건비·세금·카드·배달 수수료를 반영해 보수적으로 낮춘 <b>가정값</b>(일반 12% · 고기·구이 10% · 카페 13% · 배달 9%, 표준 9~13% 대역)입니다. 공표된 업종별 순이익률 통계가 아닙니다. 작은 글씨의 참고 구간은 업종별 표준값에서 ±2%p입니다. 월 영업이익을 직접 넣으면 그 값은 현재 상태(① 영업권리금 참고·적자 경고)에 쓰고, 전환 후 예상 이익은 예상 월매출 기준으로 다시 계산합니다.</li>
-          <li><b>업종전환 후 예상 월매출</b> — 기본값은 현재 월매출 × 1.3(+30%)이고, +10~+50% 버튼으로 상승률을 골라 한 번에 바꿀 수 있습니다. 공표 통계가 아니라 "전환하면 매출이 이만큼 늘어난다"는 전제를 숫자로 드러내기 위한 <b>출발점 가정</b>이며, 직접 고친 값은 그대로 씁니다. 전환 후 예상 월 영업이익 = 예상 월매출 × 이익률(표준 가정, 현재 영업이익을 직접 입력해 그 이익률이 표준보다 높으면 실적 이익률)로 계산합니다.</li>
-          <li><b>12개월(1년) 총액 비교</b> — ①·③은 지금 실현되는 금액이라 12·24개월에도 같고, ②는 임대 보증금을 그대로 둔 채 12개월 누적 손익을 더한 값입니다. 24개월 누적은 1줄 참고로만 표시합니다. 시간가치(이자·재투자)와 세금은 넣지 않았습니다.</li>
-          <li><b>권리금 포함 실질 가치</b> — ②의 보증금 포함 12개월 총액에 순권리금(희망 권리금 − 중개수수료 5%)을 더한 참고값입니다. 권리금이 매장 자산으로 남는다는 전제이고, 리모델링으로 오르는 시설 권리금은 넣지 않은 <b>보수적인 값</b>입니다. 현금으로 회수하려면 매수자가 나타나야 하므로 세 갈래 판정은 현금 기준(보증금 포함 12개월 총액)으로 하고, 실질 가치는 ② 카드와 비교 칸에 따로 적습니다.</li>
-          <li><b>희망 권리금·중개수수료 5%</b> — 희망 권리금은 사장님이 입력한 값 그대로입니다. 중개수수료는 점포 양도 플랫폼(점포라인) 매도 기준 권리금 3~5%를 참고해 5%로 잡은 <b>가정</b>이며, 직거래면 이 금액이 들지 않습니다.</li>
-          <li><b>시설권리금 잔존율</b> — 시설(인테리어·집기)을 5년 정액 상각으로 보고 경과 연수 구간에 적용한 <b>가정</b>입니다: 1년 미만 90% · 1~3년 65% · 3~5년 40% · 5년 이상 15%. 감정평가가 아닙니다.</li>
-          <li><b>영업권리금 참고</b> — 월 순이익 × 8~10개월의 중간인 9개월을 적용한 <b>가정</b>입니다. 적자(월 영업이익 0 이하)면 0원으로 계산합니다.</li>
-          <li><b>시도별 권리금 중위값</b> — 한국부동산원 상가권리금 실태조사 2025년, 음식점·숙박업 기준(서울 3,990만 · 경기 2,972만 · 인천 1,968만 · 부산 2,451만 · 대구 1,982만 · 광주 1,275만 · 대전 1,482만 · 울산 1,964만 · 강원 976만 · 충북 962만 · 충남 1,803만 · 전북 995만 · 전남 981만 · 경북 994만 · 경남 972만 · 제주 2,672만, 전국 중위 2,496만 원). 권리금이 있는 가게만의 값이고, 원천이 시도·업종 대분류까지만 공표해 시·군·구 값은 없습니다. 세종은 표본이 적어 전국 값으로 표시합니다.</li>
-          <li><b>권리금 회수율 31.5%</b> — 중기부 「2025년 폐업 소상공인 실태조사」: 창업 때 낸 권리금 평균 1,337만 원, 폐업 때 회수 422만 원. 매수자 미등장 시 호가 대비 30~50% 감액 또는 철거·폐업 전환은 시장 관행으로, 화면에서는 40% 감액 시나리오로 계산합니다.</li>
-          <li><b>2026년 점포철거비 지원</b> — 2026년 희망리턴패키지 원스톱폐업지원 공고: 전용면적 3.3㎡당 20만 원 이내, 최대 600만 원, 부가세 제외, 2025.7.11 이후 폐업자. 2026.10.21 18:00 접수 마감, 2027년 1월 공고 예정.</li>
-        </ul>
-      </div>
-    </details>
-  </section>
-
-  <!-- ============================ TAB 2 ============================ -->
-  <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tabbtn-2">
-
-    <div class="card">
-      <h2 class="card-h">받은 견적 조건 <span class="hint">업체 견적서 총액을 넣어 보세요</span></h2>
-      <div class="grid">
-        <label class="field">
-          <span>평수 <span class="sub">전용면적</span></span>
-          <div class="input-unit"><input id="t2-area" type="number" min="0" step="1" inputmode="decimal" value="15"><span class="unit">평</span></div>
-        </label>
-        <label class="field">
-          <span>업종</span>
-          <select id="t2-biz">
-            <option value="meat">고기·구이</option>
-            <option value="general" selected>일반식당</option>
-            <option value="cafe">카페·디저트</option>
-            <option value="delivery">배달전문</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>현재 상가 상태</span>
-          <select id="t2-state">
-            <option value="new">신축 공실</option>
-            <option value="takeover">기존 식당 인수</option>
-            <option value="change">타업종 철거 필요</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>업체에서 받은 견적 총액</span>
-          <div class="input-unit"><input id="t2-quote" type="number" min="0" step="100" inputmode="numeric" value="3300"><span class="unit">만원</span></div>
-        </label>
-      </div>
-      <p class="card-sub">견적서에 부가세·철거·간판이 들어 있는지 먼저 확인하세요. 포함 범위가 다르면 같은 금액도 비교가 되지 않습니다.</p>
-    </div>
-
-    <div class="card res">
-      <p class="std-label">이 조건 적정 표준 견적</p>
-      <p class="big num" id="t2-std" style="margin-top:2px">—</p>
-      <p class="big-caption" id="t2-std-cap">—</p>
-      <p class="micro" id="t2-ref"></p>
-
-      <div class="diff-line" id="t2-diff">
-        <span class="dl-k">업체 견적과의 차액</span>
-        <span id="t2-diff-val">—</span>
-      </div>
-
-      <div style="margin-top:14px"><span class="badge info" id="t2-badge"><span class="dot"></span>견적 금액을 넣으면 판정합니다</span></div>
-      <p class="badge-desc" id="t2-desc">—</p>
-
-      <div class="rows">
-        <div class="row">
-          <div class="k">받은 견적<small id="t2-quote-per">—</small></div>
-          <div class="v num" id="t2-quote-val">—</div>
-        </div>
-        <div class="row">
-          <div class="k">적정 표준 견적<small>같은 조건 단일 기준선</small></div>
-          <div class="v num" id="t2-std-val">—</div>
-        </div>
-        <div class="row">
-          <div class="k">적용 평당 단가<small id="t2-state-cap">—</small></div>
-          <div class="v num" id="t2-unit">—</div>
-        </div>
-      </div>
-
-      <div class="note" id="t2-note">
-        표준 견적은 기본 공사에 철거와 간판을 포함한 기준입니다. <b>전기 승압·소방·냉난방·주방 설비</b>는 업체마다 별도로 빼는 항목이라 넣지 않았습니다.
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 class="card-h">공종별로 이렇게 나뉩니다 <span class="hint" id="works-cap">받은 견적 기준 배분</span></h2>
-      <div class="works" id="works"></div>
-      <div class="note">
-        <b>읽는 법</b> — 견적서에 총액만 있고 공종별 금액이 없으면, 이 배분과 비교해 어느 항목이 비었는지 찾을 수 있습니다. 예비비는 전체의 9~13%를 잡아 두는 것이 일반적이며, 이 돈을 빼고 계약하면 공사 중 추가금으로 돌아옵니다.
-      </div>
-    </div>
-
-    <div class="card">
-      <h2 class="card-h">계약 전에 확인할 누락 항목</h2>
-      <p class="card-sub">견적서에서 빠지면 착공 후 추가금으로 청구되는 항목입니다. '이 업종 필수' 표시는 지금 선택한 업종에서 특히 자주 빠지는 항목입니다.</p>
-      <div class="chk" id="chk"></div>
-    </div>
-
-    <!-- v3 — 실측 의뢰 CTA (탭 2 · 당근 광고 랜딩) -->
-    <section class="cta-lead" id="cta-2" aria-labelledby="cta2-h">
-      <span class="cta-kicker">무료 현장 실측 · 3D 시안</span>
-      <h2 id="cta2-h">내 매장 도면에 맞춘 정확한 시공 견적과 3D 시안이 필요하다면?</h2>
-      <p class="cta-p">평수·업종·상가 상태를 그대로 가져갑니다. 현장 실측 뒤 공종별 내역이 있는 견적과 매장 3D 시안을 만들어 드리며, 실측과 시안 비용은 받지 않습니다. 견적을 받아 보시고 다른 업체와 비교해 결정하셔도 됩니다.</p>
-
-      <figure class="cta-fig">
-        <img src="sample_3d_sian.jpg?v=20261129_2" width="1500" height="1727" alt="㈜심보 실제 설계 사례 — 주방·동선 구역 도면(위)과 내부 마감 사진 2컷(아래)" decoding="async">
-        <figcaption>예시 시안 · ㈜심보 실제 설계 사례 — 주방·동선 구역 배치(위)와 내부 마감(아래)입니다. 실제 시안은 매장을 실측한 뒤 새로 그립니다.</figcaption>
-      </figure>
-
-      <div class="cta-sum">
-        <p class="cta-sum-k">신청서에 넣을 내 조건</p>
-        <p class="cta-sum-v" id="cta2-sum">—</p>
-        <button class="btn-copy" type="button" id="cta2-copy">조건 복사</button>
-        <p class="cta-sum-note" id="cta2-note">복사한 내용을 신청서 2번 문항(지역·업종·평수)에 붙여 넣고, 지역(동 이름)은 함께 적어 주세요.</p>
-        <p class="cta-copy-msg" id="cta2-msg"></p>
-      </div>
-
-      <a class="btn" id="cta2-go" href="https://naver.me/5c8YAsaE" target="_blank" rel="noopener">무료 현장 실측 · 3D 시안 의뢰하기</a>
-      <p class="cta-foot2">신청서는 네이버 폼으로 열립니다. 받아 보시고 계약하지 않으셔도 됩니다.</p>
-
-      <div class="trust">
-        <p class="trust-h">이 계산기와 신청을 믿을 수 있는 이유</p>
-        <ul class="trust-list">
-          <li><b>시공 주체</b> — 정식 실내건축공사업 면허를 보유한 <b>㈜심보</b>가 현장 실측과 시공을 직접 맡습니다(업력 22년 · 이성당 등 F&amp;B 시공).</li>
-          <li><b>받는 것</b> — 현장 실측 → 주방 레이아웃·동선 도면 → 3D 시안 → 공종별 내역이 있는 견적. 실측·시안 비용은 받지 않습니다.</li>
-          <li><b>계산 근거</b> — 중기부 「2025년 폐업 소상공인 실태조사」·한국부동산원 상가권리금 실태조사 2025·중소기업중앙회 「2026 폐업 소상공인 경영실태조사」·서울시 가맹점 실태조사·2026년 상가 시공 단가 공개 자료. 항목별 출처는 각 탭 아래 '계산 기준과 출처'에 있습니다.</li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="cta secondary">
-      <h2>받은 견적과 판정을 신청서 문안으로 정리해 두기</h2>
-      <p>받은 견적·적정 표준 견적·판정을 한 장으로 정리해 복사해 둘 수 있습니다. 위 신청서(네이버 폼)를 열어 두고 붙여 넣어도 됩니다.</p>
-      <form id="form-2" novalidate>
-        <div class="grid">
-          <label class="field"><span>이름</span><input id="f2-name" type="text" autocomplete="name" placeholder="성함"></label>
-          <label class="field"><span>연락처</span><input id="f2-tel" type="tel" inputmode="tel" placeholder="010-0000-0000"></label>
-          <label class="field"><span>지역</span><input id="f2-area" type="text" placeholder="예: 구리 수택동"></label>
-        </div>
-        <button class="btn ghost" type="submit">신청 내용 정리하기</button>
-        <p class="cta-foot">이 화면은 서버로 전송하지 않습니다. 위 '무료 현장 실측 · 3D 시안 의뢰하기' 버튼으로 신청서에 접수됩니다.</p>
-      </form>
-    </div>
-
-    <details class="src">
-      <summary>이 탭의 계산 기준과 출처</summary>
-      <div class="src-body">
-        <ul>
-          <li><b>업종별 평당 단가</b> — 2026년 공개된 상업공간 시공사 단가표와 창업 사례를 교차 확인: 음식점 평당 120~200만 원(고깃집 140~240만 원, 덕트·배기 별도), 카페 실제 창업 사례 평당 180~350만 원, 베이커리·디저트 150~200만 원, 프랜차이즈 가맹점 130~250만 원. 실속 150·표준 200·고급 300만 원으로 공개한 업체도 있습니다. 화면은 업종별 중간 단가(고기 230 · 일반 185 · 카페 215 · 배달 155만 원/평)로 단일 기준선을 내고, 시장 참고 구간(하한~상한)은 작은 글씨로 병기합니다.</li>
-          <li><b>소형 매장 평당 단가 보정</b> — 10평 이하는 일괄 1,500~2,500만 원으로 잡히는 경우가 많고, 평수가 작을수록 평당 단가가 올라갑니다(인건비가 면적에 비례하지 않음). 본 계산기는 10평 이하 ×1.15, 11~15평 ×1.05, 26~40평 ×0.95, 41평 이상 ×0.90을 <b>가정 계수</b>로 적용했습니다.</li>
-          <li><b>상가 상태 보정</b> — 기존 식당 인수는 주방·급배수 재사용으로 ×0.88, 타업종 철거 필요는 철거·설비 신설로 ×1.12를 적용한 <b>가정 계수</b>입니다.</li>
-          <li><b>본사 지정 시공과의 차이</b> — 서울시 2015년 가맹점 실태조사(응답 976개): 본사·지정업체 시공 평당 309만 원 vs 점주 직접 선정 174만 원으로 43.7% 차이. 2026년 공정위 정보공개서 집계 중간값은 커피 220만 원, 제과제빵 246만 원, 한식 176만 원, 치킨 165만 원입니다. 받은 견적이 기준선을 넘어도 브랜드·고급 마감이면 정당할 수 있습니다.</li>
-          <li><b>공종별 비중</b> — 15평 카페 예산 사례(철거·폐기 200~400만, 목공·벽체 500~900만, 바닥·도장 400~800만, 전기·조명 350~800만, 급배수·주방 300~700만, 가구·카운터 500~1,000만, 간판·외부 250~700만, 예비비 10~15%)와 실무 배분 기준(마감 40%·설비·전기 25%·가구 20%·예비비 10~15%)을 업종별로 나눈 <b>가정 비중</b>입니다.</li>
-          <li><b>철거·폐기물 단가</b> — 2026년 시장가 집계: 상가 내부 철거 평당 8~20만 원(폐기물 포함), 혼합건설폐기물 톤당 12~22만 원, 50㎡ 초과 철거는 석면조사 대상일 수 있고 조사비 80~300만 원.</li>
-        </ul>
-      </div>
-    </details>
-  </section>
-  </main>
-
-  <footer class="ft">
-    <b>F&amp;B 오픈 코디네이터 남상무팀</b><br>
-    운영: ㈜고메트립 (사업자등록번호 179-81-04387) · 시공: 실내건축공사업 면허 보유 (주)심보<br>
-    <span class="ft-strong">본 계산기는 입력한 조건을 바탕으로 계산하는 참고용 시뮬레이션이며, 실제 공사 견적 및 권리금은 현장 실측·임대차 조건에 따라 달라질 수 있습니다.</span><br>
-    모든 수치는 공개 통계·시장 단가를 근거로 한 참고값이며, 특정 금액을 보증하지 않습니다. 지원금은 요건 충족 여부를 공고문으로 확인해야 하고, 신청은 사업자등록증상 대표자 본인이 합니다.<br>
-    계산 근거: 중기부 「2025년 폐업 소상공인 실태조사」· 한국부동산원 상가권리금 실태조사 2025 · 중소기업중앙회 「2026 폐업 소상공인 경영실태조사」 · 2026년 상가 시공 단가 공개 자료.<br>
-    실측·3D 시안 신청은 신청서(네이버 폼)로 접수합니다. 이 계산기에 입력한 값은 서버로 전송되지 않습니다.<br>
-    계산기 v3 · 2026-11-29
-  </footer>
-</div>
-
-<div class="modal" id="modal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <h3 id="modal-title">신청 내용 정리</h3>
-    <p class="m-sub" id="modal-sub">아래 내용을 복사해 전달해 주세요.</p>
-    <pre id="modal-body"></pre>
-    <div class="m-actions">
-      <button class="btn ghost" type="button" id="modal-copy">내용 복사</button>
-      <button class="btn" type="button" id="modal-close">닫기</button>
-    </div>
-    <p class="copy-msg" id="copy-msg"></p>
+  <div class="tabs" role="tablist">
+    <button class="tab is-active" role="tab" aria-selected="true" data-tab="1">폐업 vs 업종변경</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="2">인테리어 견적</button>
   </div>
+
+  <!-- ===== TAB 1 ===== -->
+  <section class="panel is-active" id="panel-1" role="tabpanel">
+    <div class="card">
+      <p class="q"><span class="step">1</span>어떤 가게인가요?</p>
+      <div class="chips" id="biz1">
+        <button class="chip is-on" data-biz="general">한식·일반</button>
+        <button class="chip" data-biz="meat">치킨·구이</button>
+        <button class="chip" data-biz="cafe">카페·디저트</button>
+        <button class="chip" data-biz="delivery">배달·포장</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="q"><span class="step">2</span>매장은 몇 평인가요?</p>
+      <div class="area-row">
+        <button class="stepbtn" id="minus1" aria-label="1평 줄이기">−</button>
+        <div class="area-val"><span class="num" id="areaval1">12</span><span class="u">평</span></div>
+        <button class="stepbtn" id="plus1" aria-label="1평 늘리기">+</button>
+      </div>
+      <input type="range" id="area1" min="3" max="60" step="1" value="12" aria-label="매장 평수">
+    </div>
+
+    <div class="res">
+      <span class="label" id="label1">폐업하면</span>
+      <div class="big"><span class="num" id="big1">—</span><span class="u">만 원</span></div>
+      <p class="cap" id="cap1">철거·원상복구에 드는 돈이에요</p>
+      <p class="tip" id="tip1">—</p>
+    </div>
+  </section>
+
+  <!-- ===== TAB 2 ===== -->
+  <section class="panel" id="panel-2" role="tabpanel">
+    <div class="card">
+      <p class="q"><span class="step">1</span>어떤 가게인가요?</p>
+      <div class="chips" id="biz2">
+        <button class="chip is-on" data-biz="general">한식·일반</button>
+        <button class="chip" data-biz="meat">치킨·구이</button>
+        <button class="chip" data-biz="cafe">카페·디저트</button>
+        <button class="chip" data-biz="delivery">배달·포장</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="q"><span class="step">2</span>매장은 몇 평인가요?</p>
+      <div class="area-row">
+        <button class="stepbtn" id="minus2" aria-label="1평 줄이기">−</button>
+        <div class="area-val"><span class="num" id="areaval2">12</span><span class="u">평</span></div>
+        <button class="stepbtn" id="plus2" aria-label="1평 늘리기">+</button>
+      </div>
+      <input type="range" id="area2" min="3" max="60" step="1" value="12" aria-label="매장 평수">
+    </div>
+
+    <div class="res">
+      <span class="label" id="label2">적정 견적은</span>
+      <div class="big"><span class="num" id="big2">—</span><span class="u">만 원</span></div>
+      <p class="cap" id="cap2">받은 견적과 비교해 보세요</p>
+      <p class="tip" id="tip2">—</p>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <div class="cta">
+    <p class="t">우리 가게 딱 맞는 견적,<br>가볍게 물어보세요</p>
+    <a class="btn" href="https://naver.me/5c8YAsaE" target="_blank" rel="noopener">무료로 물어보기</a>
+    <p class="n">부담 없이 · 영업 안 해도 괜찮아요</p>
+  </div>
+
+  <div class="trust">
+    <img src="sample_3d_sian.jpg?v=20261129_3" width="1500" height="1727" loading="lazy"
+         alt="㈜심보 실제 설계 사례 — 주방·동선 도면과 내부 마감 사진">
+    <p>㈜심보 · 실내건축공사업 면허 · 22년</p>
+  </div>
+
+  <p class="fine">표시된 금액은 표준 단가 기준 참고값이에요.<br>현장 상태에 따라 달라질 수 있어요.</p>
 </div>
 
 <script>
 (function(){
   "use strict";
 
-  /* ---------- 단가·가정 데이터 ---------- */
-  var DEMO = {          // ③ 폐업 철거·원상복구 평당 단가 (만원/평): per=중간, lo·hi=참고 구간
-    general:{label:"일반음식점", per:25, lo:20, hi:30},
-    meat:   {label:"고기·구이", per:30, lo:25, hi:35},
-    cafe:   {label:"카페·디저트", per:22, lo:17, hi:27},
-    delivery:{label:"배달전문", per:23, lo:18, hi:28}
+  /* ---------- 단가 데이터 (화면에 노출하지 않음 · 상세는 내부 참고 문서) ---------- */
+  var DEMO = {      // 철거·원상복구 평당 단가 (만원/평)
+    general:25, meat:30, cafe:22, delivery:23
   };
-  var MARGIN = {        // ② 업종별 표준 영업이익률 가정 (%)  lo, mid, hi — 사장 인건비·세금·수수료 반영한 보수적 값
-    general:{lo:10,mid:12,hi:14}, meat:{lo:8,mid:10,hi:12},
-    cafe:{lo:11,mid:13,hi:15}, delivery:{lo:7,mid:9,hi:11}
+  var UNIT = {      // 인테리어 평당 단가 (만원/평, 중간값)
+    general:185, meat:230, cafe:215, delivery:155
   };
-  var UNIT = {          // 탭2 인테리어 평당 단가 (만원/평)
-    meat:{lo:190,mid:230,hi:270}, general:{lo:150,mid:185,hi:220},
-    cafe:{lo:170,mid:215,hi:260}, delivery:{lo:120,mid:155,hi:190}
-  };
-  var STATE = {
-    new:{label:"신축 공실", k:1.00},
-    takeover:{label:"기존 식당 인수", k:0.88},
-    change:{label:"타업종 철거 필요", k:1.12}
-  };
-  var AGE = {           // 시설 잔존율 (5년 정액 상각 가정)
-    u1:{label:"1년 미만", r:0.90},
-    a13:{label:"1~3년", r:0.65},
-    a35:{label:"3~5년", r:0.40},
-    o5:{label:"5년 이상", r:0.15}
-  };
-  var GRADE = {
-    a:{label:"A급 — 역세권·대로변 1층", note:"유동인구가 많아 바닥권리금이 붙고 매수자도 상대적으로 빨리 나타나는 자리입니다."},
-    b:{label:"B급 — 일반 먹자·주거 상권", note:"시설과 영업 상태가 좋으면 양도가 되고, 아니면 시설 잔존가치 중심으로 깎입니다."},
-    c:{label:"C급 — 골목·이면·2층·지하", note:"바닥권리금이 거의 붙지 않습니다. 시설을 그대로 인정받기 어려워 ③ 철거·폐업으로 내려가는 경우가 많습니다."}
-  };
-  var MEDIAN = {        // 한국부동산원 상가권리금 실태조사 2025 · 음식점·숙박업 중위값 (만원)
-    seoul:{name:"서울", med:3990, sqm:72.6, ratio:80.4},
-    gyeonggi:{name:"경기", med:2972, sqm:44.5, ratio:80.7},
-    incheon:{name:"인천", med:1968, sqm:33.6, ratio:65.7},
-    busan:{name:"부산", med:2451, sqm:44.3, ratio:73.9},
-    daegu:{name:"대구", med:1982, sqm:37.1, ratio:59.0},
-    gwangju:{name:"광주", med:1275, sqm:21.0, ratio:80.8},
-    daejeon:{name:"대전", med:1482, sqm:21.7, ratio:86.9},
-    ulsan:{name:"울산", med:1964, sqm:28.6, ratio:69.1},
-    sejong:{name:"세종", med:null, sqm:null, ratio:null},
-    gangwon:{name:"강원", med:976, sqm:22.2, ratio:44.8},
-    chungbuk:{name:"충북", med:962, sqm:17.6, ratio:22.5},
-    chungnam:{name:"충남", med:1803, sqm:23.5, ratio:64.0},
-    jeonbuk:{name:"전북", med:995, sqm:13.6, ratio:32.9},
-    jeonnam:{name:"전남", med:981, sqm:11.9, ratio:56.5},
-    gyeongbuk:{name:"경북", med:994, sqm:20.8, ratio:45.7},
-    gyeongnam:{name:"경남", med:972, sqm:18.8, ratio:68.3},
-    jeju:{name:"제주", med:2672, sqm:35.2, ratio:68.4}
-  };
-  var NATIONAL_MED = 2496;
-  var PY = 3.3058;          // 1평 = 3.3058㎡
-  var FEE_RATE = 0.05;      // 권리금 중개수수료 참고
-  var DISCOUNT = 0.40;      // 매수자 없을 때 감액 (30~50% 중간)
-  var GW_MONTHS = 9;        // 영업권리금 참고 = 월 순이익 × 9개월
-
-  var WEIGHTS = {       // 탭2 공종별 비중 가정 (%)
-    meat:    [["철거·폐기물",6],["전기 승압·배선",13],["설비·급배수·방수",12],["주방 덕트·후드",12],["목공·도장·바닥",30],["간판·사인",9],["가구·집기",8],["예비비",10]],
-    general: [["철거·폐기물",7],["전기 승압·배선",13],["설비·급배수·방수",12],["주방 덕트·후드",10],["목공·도장·바닥",32],["간판·사인",9],["가구·집기",8],["예비비",9]],
-    cafe:    [["철거·폐기물",6],["전기 승압·배선",15],["설비·급배수·방수",12],["주방 덕트·후드",3],["목공·도장·바닥",34],["간판·사인",11],["가구·집기",10],["예비비",9]],
-    delivery:[["철거·폐기물",6],["전기 승압·배선",14],["설비·급배수·방수",10],["주방 덕트·후드",9],["목공·도장·바닥",28],["간판·사인",12],["가구·집기",8],["예비비",13]]
-  };
-
-  /* ---------- 도우미 ---------- */
-  function el(id){ return document.getElementById(id); }
-  function hasVal(id){ var v = el(id).value; return String(v).trim() !== ""; }
-  function val(id){
-    var raw = el(id).value;
-    if(raw === null || raw === undefined) return 0;
-    var n = parseFloat(String(raw).replace(/[^0-9.\-]/g,""));
-    return isFinite(n) ? n : 0;
+  function sizeFactor(area){
+    if(area <= 10) return 1.15;
+    if(area <= 15) return 1.05;
+    if(area <= 25) return 1.00;
+    if(area <= 40) return 0.95;
+    return 0.90;
   }
+  function r5(n){ return Math.round(n/5)*5; }
+  function r50(n){ return Math.round(n/50)*50; }
   function fmt(n){ return Math.round(n).toLocaleString("ko-KR"); }
-  function fmt1(n){ return (Math.round(n*10)/10).toLocaleString("ko-KR",{minimumFractionDigits:0,maximumFractionDigits:1}); }
-  function fmtM(n){                     // 만원 단위 — 소수 1자리까지(390.5처럼)
-    var r = Math.round(n*10)/10;
-    return (r === Math.round(r)) ? fmt(r) : r.toLocaleString("ko-KR",{minimumFractionDigits:1,maximumFractionDigits:1});
+  function el(id){ return document.getElementById(id); }
+
+  var S = {
+    one:{ biz:"general", area:12 },
+    two:{ biz:"general", area:12 }
+  };
+
+  function investOf(area, biz){
+    return r50(area * UNIT[biz] * sizeFactor(area));
   }
-  function won(n){ return fmt(n) + "만 원"; }
-  function wonM(n){ return fmtM(n) + "만 원"; }
-  function sgn(n){ return (n < 0 ? "−" : "") + fmt(Math.abs(n)); }
-  function sgx(n){ return (n > 0 ? "+" : "") + sgn(n); }
-  function setText(id, t){ el(id).textContent = t; }
-  function show(id, on){ el(id).hidden = !on; }
-  function r5(n){ return Math.round(n/5)*5; }     // 5만 원 단위
-  function r50(n){ return Math.round(n/50)*50; }  // 50만 원 단위
-  function fmtMon(n){ return (Math.round(n*10)/10).toFixed(1); }   // 개월 — 소수 1자리 고정(9.0)
 
   /* ---------- 탭 ---------- */
   var tabs = document.querySelectorAll(".tab");
@@ -993,865 +331,73 @@
     btn.addEventListener("click", function(){
       var t = btn.getAttribute("data-tab");
       Array.prototype.forEach.call(tabs, function(b){
-        var on = b === btn;
+        var on = (b === btn);
         b.classList.toggle("is-active", on);
         b.setAttribute("aria-selected", on ? "true" : "false");
       });
       el("panel-1").classList.toggle("is-active", t === "1");
       el("panel-2").classList.toggle("is-active", t === "2");
-      window.scrollTo({top:0, behavior:"smooth"});
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function(b){
-    b.addEventListener("click", function(){ el("tabbtn-" + b.getAttribute("data-goto")).click(); });
-  });
-
-  /* =========================================================
-     TAB 1 — 정리 3갈래
-     ========================================================= */
-  var T1 = {state:null};
-
-  /* ---- ② 업종전환 후 예상 매출: 상승률 버튼 상태 ---- */
-  var convRate = 30;        // 선택된 상승률(%). 직접 고치면 null(그 값 유지)
-
-  function convAutoValue(s, rate){
-    if(!(s > 0)) return "";
-    return String(Math.round(s * (1 + rate / 100) / 10) * 10);   // 10만 원 단위
-  }
-  function syncConv(){
-    if(convRate === null) return;
-    var v = convAutoValue(val("t1-sales"), convRate);
-    if(el("t1-convsales").value !== v) el("t1-convsales").value = v;
-  }
-  function paintChips(){
-    Array.prototype.forEach.call(document.querySelectorAll(".rate-chip"), function(b){
-      var on = convRate !== null && parseInt(b.getAttribute("data-rate"), 10) === convRate;
-      b.classList.toggle("is-on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    setText("conv-mode", convRate === null ? "직접 입력" : "현재 월매출 +" + convRate + "% 자동");
+  /* ---------- 평수 슬라이더 ---------- */
+  function paintRange(r){
+    var min = +r.min, max = +r.max, v = +r.value;
+    r.style.setProperty("--fill", ((v - min) / (max - min) * 100) + "%");
   }
 
-  function calcT1(){
-    var biz = el("t1-biz").value;
-    var area = val("t1-area");
-    var dep = val("t1-deposit");
-    var rent = val("t1-rent");
-    var sales = val("t1-sales");
-    var invest = val("t1-invest");
-    var profitIn = hasVal("t1-profit") ? val("t1-profit") : null;
-    var kwIn = hasVal("t1-kw") ? val("t1-kw") : null;
-    var kwBuy = hasVal("t1-kwbuy") ? val("t1-kwbuy") : null;
-    var ageKey = el("t1-age").value;
-    var regionKey = el("t1-region").value;
-    var gradeKey = el("t1-grade").value;
-
-    /* ---- ② 업종전환 후 예상 매출·손익 ---- */
-    syncConv();                                   // 상승률 버튼이 선택돼 있으면 현재 매출 × (1+비율)로 자동 반영
-    var convSales = val("t1-convsales");
-    var assumed = (profitIn === null);            // 현재 영업이익을 입력하지 않아 가정으로 본 경우
-    var stdRate = MARGIN[biz].mid;
-    var curMargin = (profitIn !== null && sales > 0) ? profitIn / sales * 100 : null;
-    var useRate = stdRate, rateSrc = "std";
-    if(curMargin !== null && isFinite(curMargin) && curMargin > stdRate && curMargin <= 100){
-      useRate = curMargin; rateSrc = "actual";     // 실적 이익률이 표준보다 높으면 그 값을 유지
+  function bindArea(n){
+    var key = n === 1 ? "one" : "two";
+    var r = el("area" + n), minus = el("minus" + n), plus = el("plus" + n);
+    function set(v){
+      v = Math.max(+r.min, Math.min(+r.max, Math.round(v)));
+      r.value = v;
+      S[key].area = v;
+      el("areaval" + n).textContent = v;
+      paintRange(r);
+      render(n);
     }
-    var profit = (profitIn !== null) ? profitIn : (sales > 0 ? r5(sales * stdRate / 100) : 0);   // 현재 상태
-    var convProfit = convSales > 0 ? convSales * useRate / 100 : 0;                              // 전환 후
-    var payback = (invest > 0 && convProfit > 0) ? invest / convProfit : null;
-    var year12 = convSales > 0 ? convProfit * 12 - invest : null;
-    var year24 = convSales > 0 ? convProfit * 24 - invest : null;   // 1줄 참고
-    var total12 = year12 !== null ? dep + year12 : null;            // 비교 기준
-    var total24 = year24 !== null ? dep + year24 : null;            // 1줄 참고
-    var keepProfit = (profitIn !== null) ? profitIn : (sales > 0 ? sales * useRate / 100 : 0);   // 매출이 그대로일 때
-    var keepPay = (invest > 0 && keepProfit > 0) ? invest / keepProfit : null;
-
-    /* ---- ③ 철거·폐업 ---- */
-    var cost = r5(area * DEMO[biz].per);
-    var costLo = r5(area * DEMO[biz].lo);
-    var costHi = r5(area * DEMO[biz].hi);
-    var left = dep - cost;
-
-    /* ---- ① 권리금 양도 ---- */
-    var hasKw = (kwIn !== null && kwIn >= 0);
-    var fee = hasKw ? r5(kwIn * FEE_RATE) : 0;
-    var net = hasKw ? kwIn - fee : 0;
-    var receive = dep + net;
-    var quickKw = hasKw ? r5(kwIn * (1 - DISCOUNT)) : 0;
-    var quickFee = hasKw ? r5(quickKw * FEE_RATE) : 0;
-    var quickReceive = dep + quickKw - quickFee;
-
-    /* ============ ① 카드 ============ */
-    setText("a-dep", dep > 0 ? won(dep) : "—");
-    if(!hasKw){
-      el("a-big").textContent = "희망 권리금 미입력";
-      el("a-big").className = "big todo";
-      setText("a-cap", "보증금 " + (dep > 0 ? fmt(dep) : "—") + "만 원은 권리금과 별개로 돌려받는 돈입니다");
-      setText("a-ref", "");
-      show("a-row-kw", false); show("a-row-fee", false); show("a-row-net", false); show("a-row-quick", false);
-      setText("a-kw", "—"); setText("a-fee", "—"); setText("a-net", "—"); setText("a-quick", "—");
-      show("a-gate", true); show("a-parts", false);
-    } else {
-      el("a-big").className = "big num";
-      el("a-big").textContent = sgn(receive) + "만 원";
-      if(kwIn === 0){
-        setText("a-cap", "희망 권리금 0원 — 권리금 없이 보증금 " + fmt(dep) + "만 원만 회수하는 경우입니다");
-      } else {
-        setText("a-cap", "보증금 " + fmt(dep) + "만 + 순권리금 " + fmt(net) + "만 (중개수수료 5% " + fmt(fee) + "만 차감)");
-      }
-      setText("a-ref", "희망 권리금을 그대로 인정받았을 때 기준입니다.");
-      setText("a-kw", won(kwIn));
-      setText("a-fee", "−" + won(fee));
-      setText("a-net", won(net));
-      setText("a-quick", won(quickReceive));
-      show("a-row-kw", true); show("a-row-fee", true); show("a-row-net", true); show("a-row-quick", true);
-      show("a-gate", false); show("a-parts", true);
-
-      /* 3요소 참고 */
-      var facTxt = "—", floorTxt = "—", noteTxt = "";
-      if(kwBuy !== null && kwBuy > 0){
-        var fac = r5(kwBuy * AGE[ageKey].r);
-        var floor = Math.max(0, kwIn - fac);
-        facTxt = won(fac);
-        floorTxt = won(floor);
-        if(kwIn < fac){
-          noteTxt = "시설 잔존은 입점 권리금 " + fmt(kwBuy) + "만 원 × " + Math.round(AGE[ageKey].r*100) + "%(경과 " + AGE[ageKey].label + ")로 계산했습니다. 희망 권리금이 이보다 낮아 바닥권리금 없이 시설만 인정받는 셈입니다.";
-        } else {
-          noteTxt = "시설 잔존은 입점 권리금 " + fmt(kwBuy) + "만 원 × " + Math.round(AGE[ageKey].r*100) + "%(경과 " + AGE[ageKey].label + ")로 계산했습니다. 나머지를 바닥·영업권으로 본 참고 배분이며, 실제 배분은 매수자와 협상에서 정해집니다.";
-        }
-      } else {
-        noteTxt = "입점 때 낸 권리금을 넣으면 시설 잔존가치와 바닥·영업권을 나눠서 보여 드립니다.";
-      }
-      noteTxt += " 영업권리금 참고는 월 순이익 × 9개월(8~10개월의 중간)입니다.";
-      setText("a-fac", facTxt);
-      setText("a-floor", floorTxt);
-      setText("a-gw", profit > 0 ? won(r5(profit * GW_MONTHS)) : "0만 원 (적자)");
-      setText("a-parts-note", noteTxt);
-    }
-
-    /* 시도 중위 참고 1줄 */
-    var m = MEDIAN[regionKey];
-    var medLine;
-    if(m.med){
-      medLine = m.name + " 음식점·숙박 권리금 중위 " + fmt(m.med) + "만 원(한국부동산원 2025 · 권리금 있는 가게 " + fmt1(m.ratio) + "%)";
-      if(area > 0 && m.sqm){
-        medLine += " · ㎡당 평균 " + m.sqm + "만 원 → " + fmt1(area) + "평 환산 약 " + fmt(r5(area * PY * m.sqm)) + "만 원";
-      }
-      if(hasKw){
-        var ratio = m.med > 0 ? Math.round(kwIn / m.med * 100) : 0;
-        medLine += " · 희망 권리금은 중위의 " + ratio + "%";
-      }
-    } else {
-      medLine = m.name + "은 표본이 적어 전국 음식점·숙박 중위 " + fmt(NATIONAL_MED) + "만 원으로 표시합니다(한국부동산원 2025)";
-    }
-    setText("a-median", medLine);
-    setText("a-grade", GRADE[gradeKey].label + " — " + GRADE[gradeKey].note);
-
-    /* 적자 경고 */
-    if(profitIn !== null && profitIn < 0){
-      show("a-note-lossy", true);
-      el("a-note-lossy").innerHTML = "<b>지금 적자입니다(월 " + sgn(profitIn) + "만 원).</b> 영업권리금은 0원으로 잡아야 하고, 실제로 받을 수 있는 것은 시설 잔존가치와 바닥권리금입니다. " + GRADE[gradeKey].note + " 희망 권리금 " + (hasKw ? fmt(kwIn) + "만 원" : "미입력") + "이 이 자리에서 실제로 회수될 금액인지가 관건입니다.";
-    } else {
-      show("a-note-lossy", false);
-    }
-
-    /* ============ ② 카드 ============ */
-    var hasBasis = (convSales > 0);
-    setText("b-invest", invest > 0 ? won(invest) : "—");
-
-    if(profitIn !== null){
-      setText("b-cur", sgn(profitIn) + "만 원");
-      el("b-cur").className = "v num" + (profitIn < 0 ? " neg" : "");
-      setText("b-cur-sub", "입력하신 값 · 현재 매출 기준");
-    } else if(sales > 0){
-      setText("b-cur", won(profit) );
-      el("b-cur").className = "v num" + (profit < 0 ? " neg" : "");
-      setText("b-cur-sub", DEMO[biz].label + " 현재 매출 × " + stdRate + "% 가정");
-    } else {
-      setText("b-cur", "—");
-      el("b-cur").className = "v num";
-      setText("b-cur-sub", "현재 월매출·이익을 넣으면 표시됩니다");
-    }
-
-    var mSub = hasBasis ? "예상 매출 " + fmt(convSales) + "만 × " : "";
-    if(rateSrc === "actual"){
-      mSub += "실적 이익률 " + fmt1(useRate) + "%";
-    } else {
-      mSub += "표준 이익률 " + stdRate + "% 가정";
-      if(profitIn !== null) mSub += " · 현재 " + sgn(profitIn) + "만은 현재 매출 기준";
-    }
-    setText("b-margin", mSub);
-
-    setText("b-profit", hasBasis ? wonM(convProfit) : "—");
-    el("b-profit").className = "v num" + (convProfit < 0 ? " neg" : "");
-
-    if(invest <= 0){
-      el("b-big").textContent = "—";
-      el("b-big").className = "big num";
-      setText("b-cap", "업종변경 투자금을 입력하면 회수 기간이 나옵니다");
-      setText("b-ref", "");
-    } else if(!hasBasis){
-      el("b-big").textContent = "—";
-      el("b-big").className = "big num";
-      setText("b-cap", "업종전환 후 예상 월매출을 넣으면 회수 기간이 나옵니다");
-      setText("b-ref", "");
-    } else if(convProfit <= 0){
-      el("b-big").textContent = "회수 불가";
-      el("b-big").className = "big todo";
-      setText("b-cap", "전환 후 예상 월 영업이익이 " + wonM(convProfit) + "이라 투자금을 회수할 수 없습니다");
-      setText("b-ref", "예상 매출 " + fmt(convSales) + "만 원이 이익률 " + fmt1(useRate) + "%에서 이익을 내지 못하는 조건입니다. 예상 매출을 올리거나 투자금을 줄여야 합니다.");
-    } else {
-      el("b-big").className = "big num";
-      el("b-big").textContent = "약 " + fmtMon(payback) + "개월";
-      setText("b-cap", "투자금 " + fmt(invest) + "만 원 ÷ 전환 후 예상 월 영업이익 " + fmtM(convProfit) + "만 원");
-      if(rateSrc === "std"){
-        var payLo = invest / (convSales * MARGIN[biz].hi / 100);
-        var payHi = invest / (convSales * MARGIN[biz].lo / 100);
-        setText("b-ref", "이익률 " + MARGIN[biz].lo + "~" + MARGIN[biz].hi + "% 적용 시 " + fmtMon(payLo) + "~" + fmtMon(payHi) + "개월 · 예상 매출 " + fmt(convSales) + "만 원 기준");
-      } else {
-        var payStd = invest / (convSales * stdRate / 100);
-        setText("b-ref", "직접 입력한 현재 영업이익 기준 이익률 " + fmt1(useRate) + "%를 썼습니다. 표준 이익률 " + stdRate + "%로 보면 " + fmtMon(payStd) + "개월입니다.");
-      }
-    }
-
-    if(year12 !== null){
-      setText("b-year", sgx(year12) + "만 원");
-      el("b-year").className = "v num" + (year12 < 0 ? " neg" : "");
-      setText("b-total12", sgn(total12) + "만 원");
-      el("b-total12").className = "v num" + (total12 < 0 ? " neg" : "");
-      setText("b-ref24", "참고 — 24개월을 운영하면 누적 " + sgx(year24) + "만 원 · 보증금 포함 " + sgn(total24) + "만 원");
-    } else {
-      setText("b-year", "—"); setText("b-total12", "—");
-      setText("b-ref24", "예상 월매출을 넣으면 12개월(1년) 총액이 나옵니다.");
-    }
-
-    /* 권리금 포함 실질 가치 = 보증금 + 순권리금 + 12개월 누적 손익 (리모델링으로 오르는 시설 가치는 넣지 않은 보수적 값) */
-    var realB = (total12 !== null) ? total12 + (hasKw ? net : 0) : null;
-    var br = el("b-real");
-    if(realB !== null && hasKw){
-      setText("b-real", sgn(realB) + "만 원");
-      br.className = "v num hl" + (realB < 0 ? " neg" : "");
-      setText("b-real-sub", "보증금 " + fmt(dep) + " + 순권리금 " + fmt(net) + " + 12개월 누적 " + sgx(year12));
-    } else if(realB !== null){
-      setText("b-real", sgn(realB) + "만 원 + 잔존 권리금");
-      br.className = "v num hl soft";
-      setText("b-real-sub", "희망 권리금을 비워 두어 잔존 권리금은 넣지 않았습니다 · 주소 조사 후 산정");
-    } else {
-      setText("b-real", "—");
-      br.className = "v num";
-      setText("b-real-sub", "보증금 + 순권리금 + 12개월 누적 손익");
-    }
-
-    setText("b-bep", (rent > 0 && useRate > 0) ? won(rent / (useRate / 100)) : "—");
-
-    /* 목표 매출 기준 1줄 + 보증금 유지 */
-    var bNote;
-    if(sales > 0 && hasBasis){
-      var pctB = Math.round((convSales / sales - 1) * 100);
-      var pctBTxt = pctB > 0 ? "+" + pctB + "%" : (pctB < 0 ? "−" + Math.abs(pctB) + "%" : "±0%");
-      var bHead = "<b>전환 후 예상 월매출 " + fmt(convSales) + "만 원</b>(현재 " + fmt(sales) + "만 원 대비 " + pctBTxt + ") 기준입니다. ";
-      var bTail;
-      if(profitIn !== null && profitIn <= 0){
-        bTail = "목표 매출에 못 미쳐 지금처럼 적자(" + sgn(profitIn) + "만 원)가 이어지면 투자금을 회수할 수 없습니다.";
-      } else if(profitIn !== null){
-        bTail = "목표 매출에 못 미치면(현재 영업이익 " + sgn(profitIn) + "만 원 유지 시" + (keepPay ? " · 회수 " + fmtMon(keepPay) + "개월" : "") + ") 회수 기간이 길어집니다.";
-      } else {
-        bTail = "목표 매출에 못 미치면(현재 매출 유지 시 월 " + fmtM(keepProfit) + "만 원" + (keepPay ? " · 회수 " + fmtMon(keepPay) + "개월" : "") + ") 회수 기간이 길어집니다.";
-      }
-      bNote = bHead + bTail;
-    } else if(hasBasis){
-      bNote = "<b>전환 후 예상 월매출 " + fmt(convSales) + "만 원</b> 기준입니다. 현재 월매출을 넣으면 현재 대비 상승률과 현재 매출 유지 시 손익을 함께 보여 드립니다.";
-    } else {
-      bNote = "<b>전환 후 예상 월매출</b>을 넣으면 회수 기간과 12개월(1년) 누적·총액이 나옵니다. 전환 후 영업이익은 예상 매출 × 이익률로 계산합니다.";
-    }
-    bNote += " 영업이익은 임차료·재료비·인건비를 뺀 뒤 사장 인건비를 빼기 전 금액입니다.";
-    if(payback !== null && payback > 12){
-      bNote += " 회수에 " + fmtMon(payback) + "개월이 걸려 12개월(1년) 안에는 투자금이 다 돌아오지 않습니다(12개월 누적 " + sgx(year12) + "만 원 · 24개월 누적 " + sgx(year24) + "만 원).";
-    }
-    el("b-note").innerHTML = bNote;
-    el("b-dep-note").innerHTML = dep > 0
-      ? "임대 보증금 <b>" + fmt(dep) + "만 원</b>은 물론, 가게 권리금(리모델링으로 새로워진 시설 가치 포함)도 그대로 살아 남아 있습니다. ①·③처럼 현금으로 회수하는 돈이 아니라 매장 자산으로 남는 돈이라, 아래 비교는 보증금을 포함한 12개월(1년) 총액으로 맞추고 권리금까지 더한 실질 가치는 따로 적었습니다. 리모델링으로 오르는 시설 권리금은 넣지 않고 지금 순권리금이 그대로 남는다고 본 보수적인 값입니다."
-      : "임대 보증금을 입력하면 보증금 포함 12개월(1년) 총액까지 함께 비교합니다. 보증금은 물론 권리금도 업종전환 후에도 매장 자산으로 남아, 희망 권리금을 넣으면 권리금까지 더한 실질 가치를 함께 보여 드립니다.";
-
-    /* ============ ③ 카드 ============ */
-    var leftHi = dep - costLo, leftLo = dep - costHi;
-    if(area <= 0 || dep <= 0){
-      el("c-big").textContent = "—";
-      setText("c-cap", "평수와 보증금을 입력하면 계산됩니다");
-      setText("c-cost", "—"); setText("c-per", "—"); setText("c-ref", "");
-      setText("c-dep", dep > 0 ? won(dep) : "—");
-    } else {
-      el("c-big").textContent = sgn(left) + "만 원";
-      el("c-big").className = "big num" + (left < 0 ? " neg" : "");
-      setText("c-dep", won(dep));
-      setText("c-cap", "보증금 " + fmt(dep) + "만 − 철거·원상복구 " + fmt(cost) + "만");
-      setText("c-cost", won(cost));
-      setText("c-per", "평당 " + DEMO[biz].per + "만 원 × " + fmt1(area) + "평 · " + DEMO[biz].label);
-      setText("c-ref", "평당 " + DEMO[biz].lo + "~" + DEMO[biz].hi + "만 원 적용 시 " + sgn(leftLo) + "~" + sgn(leftHi) + "만 원 (참고 구간)");
-      var pBar = Math.min(100, Math.round(cost / dep * 100));
-      el("c-bar-cost").style.width = pBar + "%";
-      el("c-bar-left").style.width = (100 - pBar) + "%";
-
-      var diffAvg = cost - 559;
-      el("c-note-1").innerHTML = "<b>정부 점포철거비 지원은 지금 신청할 수 없습니다.</b> 2026년 희망리턴패키지 점포철거비는 최대 600만 원(전용면적 3.3㎡당 20만 원 이내, 부가세 제외)이었고 <b>2026년 10월 21일 18시에 접수 마감</b>됐습니다. 다음 접수는 2027년 1월 공고 예정입니다. 내 조건의 철거비 " + fmt(cost) + "만 원은 실태조사 평균 559만 원보다 " + (diffAvg >= 0 ? fmt(diffAvg) + "만 원 많습니다" : fmt(Math.abs(diffAvg)) + "만 원 적습니다") + ". 위 잔액에는 지원금을 넣지 않았습니다.";
-
-      var note2 = el("c-note-2");
-      if(leftLo < 0){
-        note2.className = "note danger";
-        note2.innerHTML = "<b>보증금으로 철거비를 다 감당하지 못합니다.</b> 계산상 " + fmt(Math.abs(leftLo)) + "만 원이 더 들어갑니다. 지원금 없이 정리하려면 이 차액을 따로 마련해야 합니다.";
-      } else {
-        note2.className = "note";
-        note2.innerHTML = "<b>보증금 잔액이 달라지는 조건</b> — 임대인과 합의한 원상복구 범위(전 임차인 시설 포함 특약), 미납 관리비·공과금, 폐업 신고·4대보험 정산 시점. 계약서와 입주 당시 사진을 먼저 대조해야 합니다.";
-      }
-    }
-
-    /* ============ 세 갈래 비교 (보증금 포함 12개월(1년) 총액 기준) ============ */
-    [["cmp-item-a"],["cmp-item-b"],["cmp-item-c"]].forEach(function(x){ el(x[0]).classList.remove("is-best"); });
-
-    var cmpA = hasKw ? receive : null;
-    var cmpB = total12;                                   // 보증금 + 12개월 누적 손익
-    var cmpC = (area > 0 && dep > 0) ? left : null;
-    // ②가 ①을 따라잡는 시점: dep + 이익×m − 투자금 = dep + 순권리금  →  m = (순권리금 + 투자금) ÷ 월 이익
-    var crossM = (hasKw && convProfit > 0) ? (net + invest) / convProfit : null;
-
-    if(cmpA !== null){
-      setText("cmp-a", sgn(cmpA) + "만 원");
-      el("cmp-a").className = "v num" + (cmpA < 0 ? " neg" : "");
-      setText("cmp-a-d", "보증금 " + fmt(dep) + " + 순권리금 " + fmt(net));
-      setText("cmp-a-12", "감액 −40%로 급히 넘기면 " + sgn(quickReceive) + "만 원 · 1년 뒤에도 같은 금액, 이후 수익 없음");
-    } else {
-      setText("cmp-a", "미입력");
-      el("cmp-a").className = "v soft";
-      setText("cmp-a-d", "주소 조사 후 적정 권리금 산정");
-      setText("cmp-a-12", "희망 권리금을 넣으면 ①까지 같은 기준으로 비교합니다");
-    }
-
-    if(cmpB !== null){
-      setText("cmp-b", sgn(cmpB) + "만 원");
-      el("cmp-b").className = "v num" + (cmpB < 0 ? " neg" : "");
-      setText("cmp-b-d", "보증금 " + fmt(dep) + " + 12개월 누적 " + sgx(year12));
-      setText("cmp-b-real", hasKw
-        ? "권리금 포함 시 실질 " + sgn(realB) + "만 원" + (cmpA !== null ? " (①보다 " + (realB - cmpA >= 0 ? "+" : "−") + fmt(Math.abs(realB - cmpA)) + "만 원)" : "")
-        : "권리금 포함 시 실질 " + sgn(realB) + "만 원 + 잔존 권리금(주소 조사 후 산정)");
-      setText("cmp-b-12", (payback !== null ? fmtMon(payback) + "개월에 본전 회수 후 " : "") +
-        (payback !== null ? (payback <= 12 ? "2년 차부터 매달 " : "회수 후 매달 ") : "") +
-        fmtM(convProfit) + "만 원 추가 · 24개월 " + sgn(total24) + "만 원");
-    } else {
-      setText("cmp-b", "—");
-      el("cmp-b").className = "v num";
-      setText("cmp-b-d", "예상 월매출을 넣으면 계산됩니다");
-      setText("cmp-b-real", "권리금 포함 실질 —");
-      setText("cmp-b-12", "—");
-    }
-
-    if(cmpC !== null){
-      setText("cmp-c", sgn(cmpC) + "만 원");
-      el("cmp-c").className = "v num" + (cmpC < 0 ? " neg" : "");
-      setText("cmp-c-d", "보증금 " + fmt(dep) + " − 철거 " + fmt(cost));
-      setText("cmp-c-12", "1년 뒤에도 같은 금액 · 매장 없음");
-    } else {
-      setText("cmp-c", "—");
-      el("cmp-c").className = "v num";
-      setText("cmp-c-d", "평수와 보증금을 넣으면 계산됩니다");
-      setText("cmp-c-12", "—");
-    }
-
-    var cands = [];
-    if(cmpA !== null) cands.push({k:"a", v:cmpA});
-    if(cmpB !== null) cands.push({k:"b", v:cmpB});
-    if(cmpC !== null) cands.push({k:"c", v:cmpC});
-
-    var cn = el("cmp-note");
-    if(cands.length >= 2){
-      cands.sort(function(x, y){ return y.v - x.v; });
-      var best = cands[0];
-      el("cmp-item-" + best.k).classList.add("is-best");
-
-      var diffs = [];
-      if(cmpB !== null && cmpA !== null) diffs.push("②−① = " + (cmpB - cmpA >= 0 ? "+" : "−") + fmt(Math.abs(cmpB - cmpA)) + "만 원");
-      if(cmpB !== null && cmpC !== null) diffs.push("②−③ = " + (cmpB - cmpC >= 0 ? "+" : "−") + fmt(Math.abs(cmpB - cmpC)) + "만 원");
-      if(cmpA !== null && cmpC !== null) diffs.push("①−③ = " + (cmpA - cmpC >= 0 ? "+" : "−") + fmt(Math.abs(cmpA - cmpC)) + "만 원");
-
-      var pctC = (sales > 0 && hasBasis) ? Math.round((convSales / sales - 1) * 100) : null;
-      var pctCTxt = pctC === null ? "" : (pctC > 0 ? "(현재 대비 +" + pctC + "%)" : (pctC < 0 ? "(현재 대비 −" + Math.abs(pctC) + "%)" : "(현재와 같음)"));
-
-      var verdict;
-      if(best.k === "b"){
-        verdict = "<b>보증금 포함 12개월(1년) 총액으로는 ② 업종전환·리모델링이 가장 큽니다(" + sgn(cmpB) + "만 원).</b> 전환 후 예상 월매출 " + fmt(convSales) + "만 원" + pctCTxt + "을 12개월 내내 유지해야 나오는 금액입니다. 목표 매출에 못 미치거나 적자가 이어지면 ① 권리금 양도나 ③ 폐업이 나을 수 있습니다.";
-      } else if(best.k === "a"){
-        var aTail = " 매수자가 나타나야 실현되는 돈이고, 예상 매출이 더 오르면 ②가 앞설 수 있습니다.";
-        if(cmpB !== null){
-          aTail = " ②는 " +
-            (payback !== null ? fmtMon(payback) + "개월에 투자금을 회수하고 " : "") +
-            (crossM !== null && crossM <= 12
-              ? "12개월 안에 ①을 넘어섭니다(24개월 " + sgn(total24) + "만 원)."
-              : (crossM !== null && crossM <= 36
-                ? Math.ceil(crossM) + "개월째부터 ①을 넘어섭니다(24개월 " + sgn(total24) + "만 원)."
-                : "회수까지 " + (payback !== null ? fmtMon(payback) : "-") + "개월이 걸려 24개월 안에 ①을 따라잡지 못합니다(24개월 " + sgn(total24) + "만 원).")) +
-            " ①은 매수자가 나타나야 실현되는 돈이고, 예상 매출이 더 오르면 ②가 앞설 수 있습니다.";
-        }
-        verdict = "<b>보증금 포함 12개월(1년) 총액으로는 ① 권리금 양도가 가장 큽니다(" + sgn(cmpA) + "만 원).</b>" +
-          (cmpB !== null ? " ② 업종전환은 12개월에 " + sgn(cmpB) + "만 원으로 아직 " + fmt(Math.abs(cmpA - cmpB)) + "만 원 적습니다." : "") +
-          aTail;
-      } else {
-        verdict = "<b>보증금 포함 12개월(1년) 총액으로도 ③ 철거·폐업이 가장 큽니다(" + sgn(cmpC) + "만 원).</b> 예상 매출이 이보다 늘거나 투자금·이익률이 좋아지면 ②가 앞설 수 있습니다.";
-      }
-      var realLine = "";
-      if(cmpB !== null && hasKw && cmpA !== null){
-        realLine = "<br>②는 권리금을 매장 자산으로 그대로 둔 채 센 값이라, 권리금을 현금으로 바꾸는 ①과 액수를 그대로 견주기는 어렵습니다. 권리금까지 포함하면 ② 실질 " + sgn(realB) + "만 원으로 ①보다 " + (realB - cmpA >= 0 ? "+" : "−") + fmt(Math.abs(realB - cmpA)) + "만 원 많고, 그 권리금은 1년 뒤 양도할 때 매수자가 나타나야 현금이 됩니다.";
-      } else if(cmpB !== null){
-        realLine = "<br>②는 보증금과 권리금을 매장 자산으로 그대로 둔 상태의 12개월 순수익입니다. 희망 권리금을 비워 두어 권리금은 실질 가치에 넣지 않았습니다(주소 조사 후 산정).";
-      }
-      cn.innerHTML = verdict +
-        "<br><br>보증금 포함 12개월(1년) 총액 차이 — " + diffs.join(" · ") +
-        "<br>①·③은 지금 받는 돈, ②는 임대차 조건이 12개월 유지된다는 전제로 1년을 운영한 뒤 남는 돈입니다." +
-        realLine +
-        "<br>시간가치(이자·재투자)와 세금은 넣지 않았습니다.";
-    } else {
-      cn.innerHTML = "값을 채우면 세 갈래를 같은 조건, 같은 시점(보증금 포함 12개월(1년))으로 비교합니다.";
-    }
-
-    /* ---- CTA 저장 ---- */
-    T1.state = {
-      biz: DEMO[biz].label, area: area, dep: dep, rent: rent, sales: sales,
-      convSales: convSales, convRate: convRate,
-      convPct: (sales > 0 && convSales > 0) ? Math.round((convSales / sales - 1) * 100) : null,
-      hasProfit: (profitIn !== null), profitCur: profit,
-      profit: convProfit, rate: useRate, rateSrc: rateSrc, keepProfit: keepProfit,
-      assumed: assumed, invest: invest,
-      addr: el("t1-addr").value.trim(),
-      region: MEDIAN[regionKey].name + (MEDIAN[regionKey].med ? " (중위 " + fmt(MEDIAN[regionKey].med) + "만 원)" : " (전국 값)"),
-      grade: GRADE[gradeKey].label,
-      hasKw: hasKw, kw: hasKw ? kwIn : null, fee: fee, net: net, receive: receive,
-      quick: quickReceive, kwBuy: kwBuy, age: AGE[ageKey].label,
-      fac: (kwBuy !== null && kwBuy > 0) ? r5(kwBuy * AGE[ageKey].r) : null,
-      gw: profit > 0 ? r5(profit * GW_MONTHS) : 0,
-      cost: cost, left: left, payback: payback, year12: year12, year24: year24, total12: total12, total24: total24, realB: realB,
-      med: MEDIAN[regionKey].med || NATIONAL_MED
-    };
+    r.addEventListener("input", function(){ set(+r.value); });
+    minus.addEventListener("click", function(){ set(+r.value - 1); });
+    plus.addEventListener("click", function(){ set(+r.value + 1); });
+    set(S[key].area);
   }
 
-  ["t1-biz","t1-area","t1-deposit","t1-rent","t1-sales","t1-profit","t1-invest","t1-kw","t1-kwbuy"].forEach(function(id){
-    el(id).addEventListener("input", calcT1);
-    el(id).addEventListener("change", calcT1);
-  });
-  ["t1-region","t1-grade","t1-age"].forEach(function(id){
-    el(id).addEventListener("change", calcT1);
-  });
-
-  /* ② 예상 월매출 — +10~+50% 버튼과 직접 입력 */
-  Array.prototype.forEach.call(document.querySelectorAll(".rate-chip"), function(b){
-    b.addEventListener("click", function(){
-      convRate = parseInt(b.getAttribute("data-rate"), 10);
-      syncConv(); paintChips(); calcT1();
-    });
-  });
-  el("t1-convsales").addEventListener("input", function(){
-    var v = el("t1-convsales").value;
-    if(String(v).trim() === ""){
-      if(convRate === null) convRate = 30;          // 지우면 기본 +30%로 돌아감
-      syncConv();
-    } else if(convRate !== null && String(v) !== convAutoValue(val("t1-sales"), convRate)){
-      convRate = null;                              // 직접 고친 값은 그대로 유지
-    }
-    paintChips(); calcT1();
-  });
-
-  /* =========================================================
-     TAB 2 — 인테리어 적정 견적 계산기
-     ========================================================= */
-  var T2 = {state:null};
-
-  var CHECKS = [
-    {t:"전기 승압·한전 불입금", d:"계약전력이 모자라면 한전 불입금과 내선공사가 따로 붙습니다. 업체 공개 사례 기준 150~600만 원. 오븐·커피머신·냉난방을 동시에 돌리는 업종은 필수 확인.", need:["meat","general","cafe","delivery"]},
-    {t:"가스·LPG 배관과 용량", d:"도시가스 인입·계량기 증설, LPG 용기실 위치와 환기. 가스 설비는 시공 범위 밖으로 빼는 업체가 많습니다.", need:["meat","general","delivery"]},
-    {t:"그리스 트랩", d:"고기·구이·튀김은 기름이 배수로 내려가 막힙니다. 바닥을 깐 뒤에는 넣을 수 없고, 관할 구청 위생 요건에 걸립니다.", need:["meat","general","delivery"]},
-    {t:"덕트 옥상 입상", d:"후드·배기 풍량에 맞춰 옥상까지 올리고 타공·방수 마감이 필요합니다. 건물주 허가와 옥상 사용료가 따로 붙는 경우가 있습니다.", need:["meat","general","delivery"]},
-    {t:"소방(스프링클러·감지기 이설)", d:"천장 구조를 바꾸면 헤드와 감지기를 옮겨야 하고, 소방시설업 등록업체만 시공할 수 있습니다. 인테리어 견적에 거의 들어가지 않습니다.", need:["meat","general","cafe","delivery"]},
-    {t:"부가세 10%", d:"견적서에 'VAT 별도'면 총액의 10%가 더 붙습니다. 업체끼리 비교할 때 부가세 포함 여부를 먼저 맞춰야 합니다.", need:["meat","general","cafe","delivery"]},
-    {t:"폐기물 처리·반출·석면", d:"철거비와 폐기물비를 따로 청구하는 업체가 많습니다. 엘리베이터가 없거나 계단 반출이면 할증, 50㎡ 초과 철거는 석면조사 대상일 수 있습니다.", need:["meat","general","cafe","delivery"]},
-    {t:"간판·옥외광고물 신고", d:"간판은 제작·철거비와 별개로 옥외광고물 신고·해지가 필요합니다. 높이와 장비(스카이·크레인)에 따라 금액이 크게 갈립니다.", need:["meat","general","cafe","delivery"]},
-    {t:"냉난방기", d:"오픈 직전에 추가 견적으로 등장하는 단골 항목입니다. 실내기 위치는 천장 공사 전에 정해야 재시공을 피합니다.", need:["meat","general","cafe","delivery"]},
-    {t:"원상복구 범위 특약", d:"나갈 때 어디까지 되돌려야 하는지는 임대차 계약서와 입주 당시 상태가 기준입니다. '시설물 일체 철거' 특약이 있으면 범위가 넓어집니다.", need:["meat","general","cafe","delivery"]}
-  ];
-
-  function sizeFactor(area){
-    if(area <= 0) return 1;
-    if(area <= 10) return 1.15;
-    if(area <= 15) return 1.05;
-    if(area <= 25) return 1.00;
-    if(area <= 40) return 0.95;
-    return 0.90;
-  }
-
-  function renderChecks(biz){
-    var box = el("chk");
-    box.innerHTML = "";
-    CHECKS.forEach(function(c){
-      var need = c.need.indexOf(biz) !== -1;
-      var d = document.createElement("div");
-      d.className = "chk-item";
-      d.innerHTML = '<span class="box" aria-hidden="true"></span><div>' +
-        '<p class="c-t">' + c.t + (need ? '<span class="tag">이 업종 필수</span>' : '') + '</p>' +
-        '<p class="c-d">' + c.d + '</p></div>';
-      box.appendChild(d);
+  function bindChips(n){
+    var key = n === 1 ? "one" : "two";
+    var box = el("biz" + n);
+    Array.prototype.forEach.call(box.querySelectorAll(".chip"), function(c){
+      c.addEventListener("click", function(){
+        Array.prototype.forEach.call(box.querySelectorAll(".chip"), function(x){
+          x.classList.toggle("is-on", x === c);
+        });
+        S[key].biz = c.getAttribute("data-biz");
+        render(n);
+      });
     });
   }
 
-  function renderWorks(biz, base){
-    var box = el("works");
-    box.innerHTML = "";
-    var rows = WEIGHTS[biz];
-    var max = 0;
-    rows.forEach(function(r){ if(r[1] > max) max = r[1]; });
-    rows.forEach(function(r){
-      var amount = base * r[1] / 100;
-      var d = document.createElement("div");
-      d.className = "work";
-      d.innerHTML = '<div class="n">' + r[0] + '</div>' +
-        '<div class="track"><i style="width:' + Math.round(r[1]/max*100) + '%"></i></div>' +
-        '<div class="m num">' + fmt(amount) + '만<small>' + r[1] + '%</small></div>';
-      box.appendChild(d);
-    });
-  }
+  /* ---------- 계산 + 표시 ---------- */
+  function render(n){
+    var key = n === 1 ? "one" : "two";
+    var area = S[key].area, biz = S[key].biz;
+    var invest = investOf(area, biz);
 
-  function calcT2(){
-    var area = val("t2-area");
-    var biz = el("t2-biz").value;
-    var st = el("t2-state").value;
-    var quote = val("t2-quote");
-
-    var u = UNIT[biz];
-    var sf = sizeFactor(area);
-    var kf = STATE[st].k * sf;
-    var std = (area > 0) ? r50(area * u.mid * kf) : 0;
-    var loRef = (area > 0) ? r50(area * u.lo * kf) : 0;
-    var hiRef = (area > 0) ? r50(area * u.hi * kf) : 0;
-    var per = area > 0 ? Math.round(std / area) : 0;
-
-    var capParts = [];
-    if(area > 0) capParts.push("평당 " + fmt(per) + "만 원");
-    if(area > 0) capParts.push(fmt1(area) + "평");
-    capParts.push(el("t2-biz").options[el("t2-biz").selectedIndex].text);
-    capParts.push(STATE[st].label);
-
-    el("t2-state-cap").textContent = STATE[st].label + " · " + (sf !== 1 ? "평수 보정 ×" + sf.toFixed(2) : "평수 보정 없음");
-
-    if(area <= 0){
-      setText("t2-std", "—");
-      setText("t2-std-cap", "평수를 입력하면 적정 표준 견적이 나옵니다");
-      setText("t2-ref", "");
-      setText("t2-unit", "—");
-      setText("t2-std-val", "—");
-      setText("t2-quote-val", "—");
-      setText("t2-quote-per", "—");
-      el("t2-diff-val").textContent = "—";
-      el("t2-diff").className = "diff-line";
-      var bd0 = el("t2-badge");
-      bd0.className = "badge info";
-      bd0.innerHTML = '<span class="dot"></span>평수를 입력하면 판정합니다';
-      setText("t2-desc", "받은 견적 총액과 함께 넣으면 같은 조건의 기준선과 비교해 드립니다.");
-      el("works-cap").textContent = "기준선 기준 배분";
-      renderWorks(biz, 0);
-      T2.state = {area:0, biz:"", state:"", quote:0, std:0, per:0, diff:0, badge:"", verdict:""};
-      return;
-    }
-
-    setText("t2-std", won(std));
-    setText("t2-std-cap", capParts.join(" · "));
-    setText("t2-ref", "시장 참고 구간 " + fmt(loRef) + "~" + fmt(hiRef) + "만 원 (같은 업종 평당 단가 하한~상한)");
-    setText("t2-std-val", won(std));
-    setText("t2-unit", fmt(per) + "만 원/평");
-
-    var badge = el("t2-badge");
-    var desc = el("t2-desc");
-    var diffBox = el("t2-diff");
-
-    if(quote <= 0){
-      badge.className = "badge info";
-      badge.innerHTML = '<span class="dot"></span>견적 금액을 넣으면 판정합니다';
-      desc.textContent = "받은 견적 총액을 넣으면 적정 표준 견적과의 차액을 계산해 드립니다.";
-      setText("t2-quote-val", "—");
-      setText("t2-quote-per", "—");
-      el("t2-diff-val").textContent = "견적 금액 미입력";
-      diffBox.className = "diff-line";
-      el("works-cap").textContent = "적정 표준 견적 기준 배분";
-      renderWorks(biz, std);
-      T2.state = {area:area, biz:el("t2-biz").options[el("t2-biz").selectedIndex].text, state:STATE[st].label,
-        quote:0, std:std, per:per, diff:0, badge:"미판정", verdict:desc.textContent};
-      return;
-    }
-
-    var perQuote = quote / area;
-    var diff = quote - std;
-    var ratio = std > 0 ? (quote / std - 1) * 100 : 0;
-
-    setText("t2-quote-val", won(quote));
-    setText("t2-quote-per", "평당 " + fmt(perQuote) + "만 원 · " + fmt1(area) + "평");
-
-    var diffTxt;
-    if(diff > 0){
-      diffTxt = "표준보다 +" + fmt(diff) + "만 원 (" + Math.round(ratio) + "%) 높음";
-    } else if(diff < 0){
-      diffTxt = "표준보다 −" + fmt(Math.abs(diff)) + "만 원 (" + Math.abs(Math.round(ratio)) + "%) 낮음";
+    if(n === 1){
+      var cost = r5(area * DEMO[biz]);
+      el("big1").textContent = fmt(cost);
+      el("cap1").textContent = "철거·원상복구에 드는 돈이에요";
+      el("tip1").innerHTML = "업종만 바꾸면 인테리어는 약 <b>" + fmt(invest) + "만 원</b> — 매장은 그대로 남아요.";
     } else {
-      diffTxt = "표준과 같음";
-    }
-    el("t2-diff-val").textContent = diffTxt;
-
-    if(ratio <= -15){
-      diffBox.className = "diff-line low";
-      badge.className = "badge warn";
-      badge.innerHTML = '<span class="dot"></span>낮음 — 추가금 누락 주의';
-      desc.innerHTML = "표준 " + fmt(std) + "만 원보다 <b>" + fmt(Math.abs(diff)) + "만 원</b> 낮습니다. 이 금액으로 끝나는 경우는 드물고, 계약 후 철거·설비·간판 명목으로 추가 청구되는 구조가 많습니다. 견적서에 공종별 내역이 있는지 먼저 확인하세요.";
-    } else if(ratio <= 10){
-      diffBox.className = "diff-line fit";
-      badge.className = "badge ok";
-      badge.innerHTML = '<span class="dot"></span>적정';
-      desc.innerHTML = "표준 " + fmt(std) + "만 원과 " + fmt(Math.abs(diff)) + "만 원 차이입니다. 다만 총액이 맞아도 <b>공종별 내역과 포함 범위</b>가 비어 있으면 같은 금액에서도 손해를 봅니다. 아래 누락 항목을 대조하세요.";
-    } else if(ratio <= 30){
-      diffBox.className = "diff-line hi";
-      badge.className = "badge warn";
-      badge.innerHTML = '<span class="dot"></span>다소 높음 — 내역 확인';
-      desc.innerHTML = "표준보다 <b>" + fmt(diff) + "만 원(" + Math.round(ratio) + "%)</b> 높습니다. 브랜드·고급 마감·철거 포함이면 설명이 되는 수준입니다. 자재명·수량·단가가 견적서에 있는지 확인하고, 없으면 항목별로 다시 요구하세요.";
-    } else {
-      diffBox.className = "diff-line very";
-      badge.className = "badge danger";
-      badge.innerHTML = '<span class="dot"></span>높음 — 거품 점검 필요';
-      desc.innerHTML = "표준보다 <b>" + fmt(diff) + "만 원(" + Math.round(ratio) + "%)</b> 높습니다. 브랜드 지정 시공이면 정당할 수 있지만, 그 경우에도 자재명·수량·단가가 견적서에 적혀 있어야 합니다. 총액만 있는 견적은 항목별로 다시 요구하세요.";
-    }
-
-    el("works-cap").textContent = "받은 견적 " + fmt(quote) + "만 원 기준 배분";
-    renderWorks(biz, quote);
-
-    T2.state = {
-      area: area, biz: el("t2-biz").options[el("t2-biz").selectedIndex].text,
-      state: STATE[st].label, quote: quote, std: std, per: per, diff: diff,
-      badge: badge.textContent.replace(/\s+/g," ").trim(), verdict: desc.textContent
-    };
-  }
-
-  ["t2-area","t2-quote"].forEach(function(id){
-    el(id).addEventListener("input", calcT2);
-  });
-  ["t2-biz","t2-state"].forEach(function(id){
-    el(id).addEventListener("change", function(){ renderChecks(el("t2-biz").value); calcT2(); });
-  });
-
-  /* =========================================================
-     CTA — 요약 확인 모달 + 복사
-     ========================================================= */
-  function openModal(title, body){
-    el("modal-title").textContent = title;
-    el("modal-body").textContent = body;
-    el("copy-msg").textContent = "";
-    el("modal").hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-  function closeModal(){
-    el("modal").hidden = true;
-    document.body.style.overflow = "";
-  }
-  el("modal-close").addEventListener("click", closeModal);
-  el("modal").addEventListener("click", function(e){ if(e.target === el("modal")) closeModal(); });
-  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !el("modal").hidden) closeModal(); });
-
-  el("modal-copy").addEventListener("click", function(){
-    var text = el("modal-body").textContent;
-    var done = function(){ el("copy-msg").textContent = "복사했습니다. 전달할 곳에 붙여 넣으세요."; };
-    var fail = function(){ el("copy-msg").textContent = "복사가 막혔습니다. 내용을 길게 눌러 직접 복사해 주세요."; };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(fail);
-    } else {
-      try{
-        var ta = document.createElement("textarea");
-        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        var ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        ok ? done() : fail();
-      }catch(e){ fail(); }
-    }
-  });
-
-  function checkForm(nameId, telId, areaId){
-    var name = el(nameId).value.trim();
-    var tel = el(telId).value.trim();
-    var region = el(areaId).value.trim();
-    if(!name){ el(nameId).focus(); return null; }
-    if(tel.replace(/[^0-9]/g,"").length < 9){ el(telId).focus(); return null; }
-    return {name:name, tel:tel, region:region || "미기재"};
-  }
-
-  el("form-1").addEventListener("submit", function(e){
-    e.preventDefault();
-    var who = checkForm("f1-name","f1-tel","f1-area");
-    if(!who) return;
-    var s = T1.state || {};
-    var lines = [];
-    lines.push("[무료 실측 · 정리 3갈래 진단 신청]");
-    lines.push("");
-    lines.push("이름: " + who.name);
-    lines.push("연락처: " + who.tel);
-    lines.push("지역: " + who.region);
-    lines.push("매장 주소: " + (s.addr || "미기재"));
-    lines.push("");
-    lines.push("— 매장 조건 —");
-    lines.push("업종: " + (s.biz || "-") + " / 평수: " + fmt1(s.area||0) + "평");
-    lines.push("시도: " + (s.region || "-") + " / 상권: " + (s.grade || "-"));
-    lines.push("보증금: " + fmt(s.dep||0) + "만 원 / 월세: " + fmt(s.rent||0) + "만 원");
-    lines.push("현재 월매출: " + fmt(s.sales||0) + "만 원");
-    lines.push("업종전환 후 예상 월매출: " + fmt(s.convSales||0) + "만 원" +
-      (s.convPct !== null ? " (현재 대비 " + (s.convPct >= 0 ? "+" : "−") + Math.abs(s.convPct) + "% · " + (s.convRate !== null ? "+" + s.convRate + "% 버튼" : "직접 입력") + ")" : " (" + (s.convRate !== null ? "+" + s.convRate + "% 버튼" : "직접 입력") + ")"));
-    lines.push("현재 월 영업이익: " + (s.hasProfit ? "입력 " + sgn(s.profitCur) + "만 원" : "미입력(가정 " + sgn(s.profitCur) + "만 원)"));
-    lines.push("전환 후 예상 월 영업이익: " + fmtM(s.profit||0) + "만 원 (예상 매출 × " + fmt1(s.rate) + "%" + (s.rateSrc === "actual" ? " 실적" : " 표준") + ")");
-    lines.push("업종변경 예상 투자금: " + fmt(s.invest||0) + "만 원");
-    lines.push("");
-    lines.push("— 권리금 —");
-    if(s.hasKw){
-      lines.push("희망 권리금: " + fmt(s.kw) + "만 원 (중개수수료 참고 5% " + fmt(s.fee) + "만 차감 → 순권리금 " + fmt(s.net) + "만 원)");
-      lines.push("입점 때 낸 권리금: " + (s.kwBuy !== null ? fmt(s.kwBuy) + "만 원 · 시설 경과 " + s.age : "미기재"));
-      if(s.fac !== null) lines.push("시설 잔존 참고: " + fmt(s.fac) + "만 원 / 바닥·영업권 참고: " + fmt(Math.max(0, s.kw - s.fac)) + "만 원");
-      lines.push("영업권 참고(월 순이익×9): " + fmt(s.gw) + "만 원");
-    } else {
-      lines.push("희망 권리금: 미입력 → 주소 기준 적정 권리금 산정 요청");
-    }
-    lines.push("");
-    lines.push("— 계산 결과 —");
-    lines.push("① 권리금 받고 양도: " + (s.hasKw ? fmt(s.receive) + "만 원 (감액 −40% 시 " + fmt(s.quick) + "만 원)" : "미입력"));
-    lines.push("② 업종전환·리모델링 (보증금·권리금 유지): " + (s.payback ? "회수 약 " + fmtMon(s.payback) + "개월 · 12개월 누적 " + sgx(s.year12) + "만 원 · 보증금 포함 12개월 " + sgn(s.total12) + "만 원 · 권리금 포함 시 실질 " + sgn(s.realB) + "만 원 (참고 24개월 누적 " + sgx(s.year24) + "만 원)" : (s.convSales > 0 ? "회수 불가 · 권리금 포함 시 실질 " + sgn(s.realB) + "만 원" : "예상 월매출 미입력")));
-    lines.push("③ 지금 철거·폐업: " + fmt(s.cost||0) + "만 원 철거 · 보증금 잔액 " + sgn(s.left||0) + "만 원");
-    lines.push("");
-    lines.push("— 보증금 포함 12개월(1년) 총액 비교 (①·③은 지금, ②는 1년 운영 후) —");
-    lines.push("① " + (s.hasKw ? fmt(s.receive) + "만 원 (감액 −40% 시 " + fmt(s.quick) + "만 원)" : "미입력") +
-      " / ② " + (s.total12 !== null && s.total12 !== undefined ? sgn(s.total12) + "만 원" : "—") +
-      (s.realB !== null && s.realB !== undefined ? " (권리금 포함 실질 " + sgn(s.realB) + "만 원)" : "") +
-      " / ③ " + (s.left !== undefined ? sgn(s.left) + "만 원" : "—"));
-    lines.push("");
-    lines.push("요청: 매장 주소 기준 적정 권리금 산정 + 현장 실측과 정리 3갈래 진단");
-    openModal("신청 내용 정리", lines.join("\n"));
-  });
-
-  el("form-2").addEventListener("submit", function(e){
-    e.preventDefault();
-    var who = checkForm("f2-name","f2-tel","f2-area");
-    if(!who) return;
-    var s = T2.state || {};
-    var lines = [];
-    lines.push("[3D 시안 · 무료 현장 실측 신청]");
-    lines.push("");
-    lines.push("이름: " + who.name);
-    lines.push("연락처: " + who.tel);
-    lines.push("지역: " + who.region);
-    lines.push("");
-    lines.push("— 상가 조건 —");
-    lines.push("평수: " + fmt1(s.area||0) + "평");
-    lines.push("업종: " + (s.biz || "-"));
-    lines.push("상가 상태: " + (s.state || "-"));
-    lines.push("받은 견적: " + fmt(s.quote||0) + "만 원 (평당 " + fmt(s.quote > 0 ? s.quote/(s.area||1) : 0) + "만 원)");
-    lines.push("");
-    lines.push("— 판정 —");
-    lines.push("적정 표준 견적: " + fmt(s.std||0) + "만 원 (평당 " + fmt(s.per||0) + "만 원)");
-    if(s.diff) lines.push("차액: " + (s.diff > 0 ? "+" : "−") + fmt(Math.abs(s.diff)) + "만 원");
-    if(s.badge) lines.push("판정: " + s.badge);
-    lines.push("");
-    lines.push("위 조건으로 실측과 3D 시안을 요청합니다.");
-    openModal("신청 내용 정리", lines.join("\n"));
-  });
-
-  /* =========================================================
-     v3 — 유입 채널(?ref=) 인식 + 실측 의뢰 CTA 조건 요약·복사
-     ?ref=daangn_calc, ?ref=youtube, ?utm_source=... 로 들어오면
-     <html data-ref="daangn_calc"> 와 sessionStorage('nsm_ref')에 남기고,
-     '조건 복사' 문안 끝에 (유입 daangn_calc)을 붙입니다.
-     * naver.me 단축 링크는 쿼리를 버리고 form.naver.com으로 넘기기 때문에,
-       링크 뒤에 ref를 붙여도 신청서까지 전달되지 않습니다(2026-11-29 확인).
-     ========================================================= */
-  var REF = (function(){
-    function q(k){
-      try{
-        var m = new RegExp("[?&]" + k + "=([^&#]*)").exec(location.search);
-        return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
-      }catch(e){ return ""; }
-    }
-    var r = (q("ref") || q("utm_source")).toLowerCase().replace(/[^a-z0-9_\-]/g, "").slice(0, 24);
-    try{
-      if(r){ sessionStorage.setItem("nsm_ref", r); }
-      else { r = sessionStorage.getItem("nsm_ref") || ""; }
-    }catch(e){}
-    if(r){ document.documentElement.setAttribute("data-ref", r); }
-    return r;
-  })();
-
-  function refTag(){ return REF ? " (유입 " + REF + ")" : ""; }
-  function optText(id){
-    var s = el(id);
-    return (s && s.options && s.selectedIndex >= 0) ? s.options[s.selectedIndex].text : "";
-  }
-
-  function syncCta1(){
-    var biz = optText("t1-biz");
-    var area = val("t1-area");
-    var addr = el("t1-addr").value.trim();
-    var place = addr || optText("t1-region");
-    setText("cta1-sum", place + " · " + biz + (area > 0 ? " " + fmt1(area) + "평" : ""));
-    el("cta1-copy").setAttribute("data-copy", el("cta1-sum").textContent + refTag());
-  }
-  function syncCta2(){
-    var biz = optText("t2-biz");
-    var area = val("t2-area");
-    var quote = val("t2-quote");
-    var region = el("f2-area").value.trim();
-    var parts = [];
-    if(region) parts.push(region);
-    parts.push(biz + (area > 0 ? " " + fmt1(area) + "평" : ""));
-    parts.push(optText("t2-state"));
-    if(quote > 0) parts.push("받은 견적 " + fmt(quote) + "만 원");
-    setText("cta2-sum", parts.join(" · "));
-    setText("cta2-note", region
-      ? "복사한 내용을 신청서 2번 문항(지역·업종·평수)에 붙여 넣으면 됩니다."
-      : "복사한 내용을 신청서 2번 문항(지역·업종·평수)에 붙여 넣고, 지역(동 이름)은 함께 적어 주세요.");
-    el("cta2-copy").setAttribute("data-copy", el("cta2-sum").textContent + refTag());
-  }
-  function syncCta(){ syncCta1(); syncCta2(); }
-
-  function copyLine(text, msgId, okMsg){
-    var done = function(){ setText(msgId, okMsg); };
-    var fail = function(){ setText(msgId, "복사가 막혔습니다. 화면의 조건을 직접 적어 주세요."); };
-    var legacy = function(){
-      try{
-        var ta = document.createElement("textarea");
-        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        var ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        ok ? done() : fail();
-      }catch(e){ fail(); }
-    };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(legacy);
-    } else {
-      legacy();
+      el("big2").textContent = fmt(invest);
+      el("cap2").textContent = "받은 견적과 비교해 보세요";
+      el("tip2").innerHTML = "받은 견적이 약 <b>" + fmt(r50(invest * 1.3)) + "만 원</b>을 넘으면 내역을 꼭 확인하세요.";
     }
   }
 
-  el("cta1-copy").addEventListener("click", function(){
-    copyLine(this.getAttribute("data-copy") || el("cta1-sum").textContent + refTag(), "cta1-msg", "복사했습니다. 신청서 2번 문항에 붙여 넣으세요.");
-  });
-  el("cta2-copy").addEventListener("click", function(){
-    copyLine(this.getAttribute("data-copy") || el("cta2-sum").textContent + refTag(), "cta2-msg", "복사했습니다. 신청서 2번 문항에 붙여 넣으세요.");
-  });
-  document.addEventListener("input", syncCta);
-  document.addEventListener("change", syncCta);
-
-  /* ---------- 첫 계산 ---------- */
-  renderChecks(el("t2-biz").value);
-  syncConv();
-  paintChips();
-  calcT1();
-  calcT2();
-  syncCta();
+  bindChips(1); bindArea(1);
+  bindChips(2); bindArea(2);
 })();
 </script>
 </body>
