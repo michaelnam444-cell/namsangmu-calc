@@ -485,7 +485,7 @@
     </div>
     <p class="sim-sub">공간과 제품을 고르고 손가락으로 밀어 보세요.</p>
 
-    <div class="stage" id="stage" data-space="cafe" data-product="combi">
+    <div class="stage" id="stage" data-space="cafe" data-product="venetian">
       <div class="win">
         <div class="view" id="view">
           <div class="sun"></div>
@@ -534,9 +534,9 @@
 
     <p class="cl"><span class="n">2</span>제품</p>
     <div class="chips" role="group" aria-label="제품 선택">
-      <button type="button" class="chip is-on" data-product="combi" aria-pressed="true">콤비<span class="s">이중 직조</span></button>
+      <button type="button" class="chip" data-product="combi" aria-pressed="false">콤비<span class="s">이중 직조</span></button>
       <button type="button" class="chip" data-product="roll" aria-pressed="false">롤스크린<span class="s">암막·방염</span></button>
-      <button type="button" class="chip" data-product="venetian" aria-pressed="false">베네시칸<span class="s">우드·알루</span></button>
+      <button type="button" class="chip is-on" data-product="venetian" aria-pressed="true">베네시칸<span class="s">우드·알루</span></button>
     </div>
 
     <p class="cl"><span class="n">3</span>색상</p>
@@ -548,12 +548,12 @@
     </div>
 
     <div class="slider">
-      <div class="sl-head"><span>4 · 내림 정도</span><b id="covVal">65%</b></div>
-      <input type="range" id="cov" min="0" max="100" step="1" value="65" aria-label="블라인드 내림 정도">
+      <div class="sl-head"><span>4 · 내림 정도</span><b id="covVal">60%</b></div>
+      <input type="range" id="cov" min="0" max="100" step="1" value="60" aria-label="블라인드 내림 정도">
     </div>
     <div class="slider">
-      <div class="sl-head"><span id="angLabel">5 · 슬랫 각도 (채광)</span><b id="angVal">50%</b></div>
-      <input type="range" id="ang" min="0" max="100" step="1" value="50" aria-label="슬랫 각도와 채광량">
+      <div class="sl-head"><span id="angLabel">5 · 슬랫 각도 (채광)</span><b id="angVal">45%</b></div>
+      <input type="range" id="ang" min="0" max="100" step="1" value="45" aria-label="슬랫 각도와 채광량">
     </div>
 
     <div class="size-row">
@@ -699,12 +699,12 @@
 
   /* ================= 상태 ================= */
   var S = {
-    space:"cafe", product:"combi", color:"ivory",
-    cov:65, ang:50, w:6.0, h:2.4
+    space:"cafe", product:"venetian", color:"ivory",
+    cov:60, ang:45, w:6.0, h:2.4
   };
   var SPACE_NAME = { cafe:"카페 · 통창", office:"사무실 · 학원", home:"아파트 거실" };
   var SPACE_FORM = { cafe:"상업용(식당·카페·매장)", office:"사무실·학원·병원", home:"아파트·주거용" };
-  var PRODUCT_NAME = { combi:"콤비", roll:"롤스크린", venetian:"베네시안" };
+  var PRODUCT_NAME = { combi:"콤비", roll:"롤스크린", venetian:"베네시칸" };
   var COLOR = {
     white:   { hi:"#FBFAF7", lo:"#EEEAE2", edge:"#D9D4CA", label:"화이트" },
     ivory:   { hi:"#F3EBDC", lo:"#E4D6BD", edge:"#CDBC9E", label:"아이보리" },
