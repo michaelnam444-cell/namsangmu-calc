@@ -1,0 +1,1076 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블라인드 무료 방문 실측·견적 신청</title>
+<meta name="description" content="3D로 미리 보고, 무료 방문 실측으로 확인하세요. 상업용·아파트용·방염 블라인드. 방염필증 발급 가능.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="공간에 딱 맞는 블라인드, 3D로 먼저 확인하세요">
+<meta property="og:description" content="공간·제품·색상·채광을 손끝으로 조절해 보고 무료 방문 실측을 신청하세요. 방염필증 발급 가능.">
+<meta name="theme-color" content="#FAF8F5">
+<style>
+  :root{
+    --bg:#FAF8F5;
+    --card:#FFFFFF;
+    --ink:#26241F;
+    --ink2:#5C574F;
+    --muted:#9B948A;
+    --line:#ECE5DB;
+    --accent:#1E6F66;
+    --accent-d:#15534C;
+    --accent-soft:#E8F3F0;
+    --flame:#D9542B;
+    --flame-soft:#FDF0E9;
+    --radius:24px;
+    --shadow:0 10px 26px -18px rgba(60,50,40,.45);
+  }
+  *{box-sizing:border-box}
+  *[hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:radial-gradient(120% 55% at 50% 0%, #FFFDFA 0%, var(--bg) 55%, #F6F1E9 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    letter-spacing:-.015em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:16px 16px 30px}
+  h1,h2,p{margin:0}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* ---------- hero ---------- */
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 13px;border-radius:99px;
+    background:var(--accent-soft);color:var(--accent-d);
+    font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    border:1px solid #D7E9E4;
+  }
+  .badge .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.7}
+  .hero h1{
+    word-break:keep-all;
+    margin:14px 2px 0;
+    font-size:25px;line-height:1.34;font-weight:900;letter-spacing:-.045em;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent-d)}
+  .hero .sub{
+    word-break:keep-all;
+    margin:8px 2px 0;font-size:14.5px;line-height:1.6;color:var(--ink2);font-weight:600;
+  }
+
+  /* ================= simulator ================= */
+  .sim{
+    margin-top:16px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px 14px 16px;box-shadow:var(--shadow);
+  }
+  .sim-head{display:flex;align-items:center;gap:8px}
+  .sim-head .t{font-size:16px;font-weight:900;letter-spacing:-.035em}
+  .sim-head .live{
+    margin-left:auto;display:inline-flex;align-items:center;gap:5px;
+    padding:4px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent-d);
+    font-size:11px;font-weight:900;letter-spacing:-.01em;
+  }
+  .sim-head .live::before{content:"";width:5px;height:5px;border-radius:50%;background:#24A48F}
+  .sim-sub{margin:5px 0 10px;font-size:12.5px;color:var(--muted);font-weight:600}
+
+  .stage{
+    position:relative;aspect-ratio:4/3.05;border-radius:18px;overflow:hidden;
+    perspective:1100px;background:linear-gradient(180deg,var(--wall1,#F7F2E9),var(--wall2,#EADFD0));
+    transition:background .35s ease;
+    --wall1:#F5F2EC; --wall2:#E9E3D7;
+    --sky1:#DDEEFA; --sky2:#C2DDEF; --bld:#C9D5DE; --bld2:#B4C3CE;
+    --grnd:#D3DCD6; --sun:#FFD98E; --tree:#8FAE7C; --tree2:#789A67;
+    --frm:#46544F;
+  }
+  .stage[data-space="office"]{
+    --wall1:#F3F5F7; --wall2:#E3E8ED;
+    --sky1:#E3F1FB; --sky2:#C0DAEF; --bld:#AFC3D3; --bld2:#9BB0C2;
+    --grnd:#CCD8E1; --sun:#FFF6D6; --tree:#9DB4BD; --tree2:#86A0AB;
+  }
+  .stage[data-space="home"]{
+    --wall1:#F9F5ED; --wall2:#EFE7D7;
+    --sky1:#E9F5EC; --sky2:#CBE5D6; --bld:#C2D3C2; --bld2:#ACC2AD;
+    --grnd:#D9E7D6; --sun:#FFF4CC; --tree:#7FA173; --tree2:#648A59;
+  }
+
+  /* ---------- 창 ---------- */
+  .win{
+    position:absolute;left:7%;right:7%;top:7%;bottom:30%;z-index:4;
+    transform:rotateY(-9deg) rotateX(1.4deg);transform-style:preserve-3d;
+    animation:sway 11s ease-in-out infinite alternate;
+    box-shadow:0 16px 26px -14px rgba(40,30,20,.5);
+  }
+  @keyframes sway{
+    from{transform:rotateY(-9deg) rotateX(1.4deg)}
+    to{transform:rotateY(-3.5deg) rotateX(1.4deg)}
+  }
+  .view{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2));transition:filter .3s ease}
+  .sun{
+    position:absolute;top:12%;right:14%;width:17%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, #fff 0%, var(--sun) 52%, rgba(255,214,130,0) 74%);
+  }
+  .city{position:absolute;inset:0;filter:blur(.5px);opacity:.92;transition:opacity .3s ease}
+  .city i{
+    position:absolute;bottom:0;border-radius:2px 2px 0 0;
+    background:linear-gradient(180deg,var(--bld),var(--bld2));
+  }
+  .city i::after{
+    content:"";position:absolute;inset:18% 18% 26% 18%;
+    background-image:radial-gradient(rgba(255,255,255,.7) 1px, transparent 1.2px);
+    background-size:6px 8px;opacity:.55;
+  }
+  .city i:nth-child(1){left:1%;width:14%;height:14%}
+  .city i:nth-child(2){left:16%;width:10%;height:19%}
+  .city i:nth-child(3){left:27%;width:13%;height:11%}
+  .city i:nth-child(4){left:41%;width:11%;height:16%}
+  .city i:nth-child(5){left:53%;width:14%;height:12%}
+  .city i:nth-child(6){left:68%;width:15%;height:18%}
+  .city i:nth-child(7){left:84%;width:15%;height:13%}
+  .clouds{position:absolute;inset:0;filter:blur(3px);opacity:.75}
+  .clouds i{position:absolute;border-radius:50%;background:#fff}
+  .clouds i:nth-child(1){left:8%;top:16%;width:26%;height:9%}
+  .clouds i:nth-child(2){left:42%;top:26%;width:18%;height:6%}
+  .clouds i:nth-child(3){left:64%;top:12%;width:22%;height:7%}
+  .trees{position:absolute;inset:0;opacity:0;transition:opacity .3s ease}
+  .stage[data-space="home"] .trees{opacity:1}
+  .stage[data-space="home"] .city i{opacity:.45}
+  .trees i{position:absolute;bottom:6%;border-radius:50% 50% 44% 44%;background:linear-gradient(180deg,var(--tree),var(--tree2));opacity:.85}
+  .trees i:nth-child(1){left:4%;width:17%;height:18%}
+  .trees i:nth-child(2){left:27%;width:12%;height:12%}
+  .trees i:nth-child(3){left:79%;width:15%;height:15%}
+  .grnd{position:absolute;left:0;right:0;bottom:0;height:9%;background:linear-gradient(180deg,var(--grnd),rgba(255,255,255,.15))}
+
+  /* ---------- 블라인드 ---------- */
+  .blind{position:absolute;inset:0;perspective:520px;transform-style:preserve-3d;pointer-events:none}
+  .slat{
+    position:absolute;left:0;right:0;height:3.4%;border-radius:2px;
+    background:linear-gradient(180deg,var(--s-hi) 0%,var(--s-lo) 58%,var(--s-edge) 100%);
+    box-shadow:0 1px 2px rgba(0,0,0,.3);
+    transform-origin:50% 50%;will-change:transform,height;
+    transition:transform .18s ease-out,height .18s ease-out;
+  }
+  .cords{position:absolute;inset:0;z-index:2}
+  .cords i{position:absolute;top:0;width:1.5px;height:100%;background:rgba(255,255,255,.55);box-shadow:0 0 1px rgba(0,0,0,.25)}
+  .cords i:nth-child(1){left:24%}
+  .cords i:nth-child(2){left:74%}
+  .fabric{
+    position:absolute;left:0;right:0;top:0;border-radius:0 0 2px 2px;
+    background-color:var(--s-lo);
+    box-shadow:inset 0 3px 8px rgba(0,0,0,.18), 0 3px 8px -3px rgba(0,0,0,.35);
+    transition:height .16s ease-out;overflow:hidden;
+  }
+  .fabric .lit{
+    position:absolute;inset:0;display:block;opacity:0;
+    background:radial-gradient(75% 105% at 50% 0%, rgba(255,247,225,.95), rgba(255,244,214,.25) 62%, rgba(255,240,200,.05) 100%);
+    mix-blend-mode:screen;transition:opacity .25s ease;
+  }
+  .stage[data-product="roll"] .fabric{
+    background-image:linear-gradient(180deg, rgba(255,255,255,.16), rgba(0,0,0,.14)),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,.04) 1px 3px);
+  }
+  .stage[data-product="combi"] .fabric{
+    background-image:repeating-linear-gradient(180deg,
+      rgba(255,255,255,.92) 0 8px, rgba(255,255,255,.04) 8px 17px);
+  }
+  .headbox{
+    position:absolute;left:-3%;right:-3%;top:-4.5%;height:7%;
+    border-radius:4px;background:linear-gradient(180deg,#4A5854,#2C3733);
+    box-shadow:0 4px 8px rgba(0,0,0,.4);z-index:4;
+  }
+  .rail{
+    position:absolute;left:0;right:0;height:2.6%;border-radius:2px;
+    background:linear-gradient(180deg,var(--s-edge),var(--s-lo));
+    box-shadow:0 3px 6px rgba(0,0,0,.3);z-index:3;
+    transition:top .16s ease-out;
+  }
+  .frame{
+    position:absolute;inset:0;border:7px solid var(--frm);border-radius:3px;
+    box-shadow:inset 0 0 14px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.18);
+    pointer-events:none;z-index:5;
+  }
+  .shine{
+    position:absolute;inset:0;pointer-events:none;z-index:6;border-radius:2px;
+    background:linear-gradient(116deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 42%);
+    mix-blend-mode:screen;opacity:.6;
+  }
+
+  /* ---------- 바닥·빛 ---------- */
+  .floor{
+    position:absolute;left:0;right:0;bottom:0;height:30%;z-index:1;
+    background:linear-gradient(180deg,#EFE6D8,#DCCEB9);
+  }
+  .stage[data-space="office"] .floor{background:linear-gradient(180deg,#E6E9EC,#CBD1D7)}
+  .stage[data-space="home"] .floor{background:linear-gradient(180deg,#EFE6D6,#DACAB1)}
+  .floorlight{
+    position:absolute;left:9%;right:9%;bottom:0;height:31%;z-index:3;
+    background:radial-gradient(ellipse at 50% 0%, rgba(255,243,209,.95) 0%, rgba(255,240,200,.5) 48%, rgba(255,240,200,0) 80%);
+    border-radius:50% 50% 0 0 / 45% 45% 0 0;
+    filter:blur(1.5px);
+    transition:opacity .3s ease;
+  }
+  .floorlight i{
+    position:absolute;inset:0;display:block;
+    background:repeating-linear-gradient(95deg, rgba(96,64,26,.34) 0 5px, rgba(0,0,0,0) 5px 13px);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, rgba(0,0,0,0) 74%);
+    mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, rgba(0,0,0,0) 74%);
+    transition:opacity .3s ease;
+  }
+  .glow{
+    position:absolute;inset:0;z-index:6;pointer-events:none;
+    background:radial-gradient(58% 52% at 50% 36%, rgba(255,248,226,.5), rgba(255,248,226,0) 72%);
+    mix-blend-mode:screen;transition:opacity .3s ease;
+  }
+  .shade{
+    position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg, rgba(34,32,38,.05), rgba(34,32,38,.66));
+    transition:opacity .3s ease;
+  }
+  .sill{
+    position:absolute;left:5%;right:5%;bottom:29.2%;height:2.2%;z-index:5;
+    border-radius:2px;background:linear-gradient(180deg,#FCF8F1,#E3D8C6);
+    box-shadow:0 5px 9px -5px rgba(0,0,0,.35);
+  }
+  .hud{
+    position:absolute;left:10px;bottom:10px;z-index:8;display:flex;gap:6px;flex-wrap:wrap;
+  }
+  .hud span{
+    padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.9);
+    color:#3B3B36;font-size:10.5px;font-weight:900;letter-spacing:-.01em;
+    box-shadow:0 2px 6px rgba(0,0,0,.14);
+  }
+  .hud .lt{background:rgba(21,60,54,.88);color:#fff}
+  .swatch-ring{
+    position:absolute;right:10px;bottom:10px;z-index:8;
+    width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.9);
+    box-shadow:0 2px 6px rgba(0,0,0,.22);
+  }
+
+  /* ---------- controls ---------- */
+  .cl{
+    display:flex;align-items:center;gap:6px;
+    margin:14px 0 8px;font-size:12.5px;font-weight:800;color:var(--ink2);letter-spacing:-.02em;
+  }
+  .cl .n{
+    flex:none;width:17px;height:17px;border-radius:50%;background:var(--accent-soft);color:var(--accent-d);
+    font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  }
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .chip{
+    appearance:none;cursor:pointer;font:inherit;text-align:center;
+    padding:10px 4px;border-radius:14px;border:2px solid var(--line);
+    background:#FDFBF7;color:var(--ink2);
+    font-size:13px;font-weight:800;line-height:1.25;letter-spacing:-.03em;
+    transition:border-color .14s ease,background .14s ease,color .14s ease;
+  }
+  .chip .s{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-.02em}
+  .chip:active{transform:scale(.98)}
+  .chip.is-on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-d)}
+  .chip.is-on .s{color:#3F877D}
+  .chip .ci{display:block;margin:0 auto 3px;width:18px;height:18px;color:#B2A794}
+  .chip.is-on .ci{color:var(--accent)}
+
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .sw{
+    position:relative;appearance:none;cursor:pointer;background:none;border:0;padding:0;
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+  }
+  .sw .c{
+    width:100%;height:30px;border-radius:11px;border:2px solid rgba(0,0,0,.06);
+    box-shadow:inset 0 -6px 10px -6px rgba(0,0,0,.25);
+  }
+  .sw .l{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-.03em}
+  .sw.is-on .c{outline:2.5px solid var(--accent);outline-offset:2px}
+  .sw.is-on .l{color:var(--accent-d)}
+
+  .slider{margin-top:13px}
+  .sl-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1px}
+  .sl-head span{font-size:12.5px;font-weight:800;color:var(--ink2)}
+  .sl-head b{font-size:13px;font-weight:900;color:var(--accent-d);font-variant-numeric:tabular-nums}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:9px;border-radius:99px;
+    background:linear-gradient(90deg,var(--accent) var(--fill,30%),#E6E9E4 var(--fill,30%));
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+    background:#fff;border:4px solid var(--accent);margin-top:-8.5px;
+    box-shadow:0 3px 8px -2px rgba(30,90,82,.55);
+  }
+  input[type=range]::-moz-range-track{height:9px;border-radius:99px;background:#E6E9E4}
+  input[type=range]::-moz-range-progress{height:9px;border-radius:99px;background:var(--accent)}
+  input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--accent)}
+
+  .size-row{display:flex;align-items:center;gap:7px;margin-top:16px;flex-wrap:wrap}
+  .size-row .lb2{font-size:12.5px;font-weight:800;color:var(--ink2)}
+  .size-row label{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+  .size-row input{
+    width:100%;min-width:0;padding:9px 10px;border-radius:11px;border:2px solid var(--line);
+    background:#FDFBF7;font:inherit;font-size:15px;font-weight:800;color:var(--ink);text-align:center;
+  }
+  .size-row input:focus{outline:none;border-color:var(--accent);background:#fff}
+  .size-row .u{font-size:12.5px;font-weight:800;color:var(--muted)}
+  .size-out{flex:0 0 auto;margin-left:auto;font-size:12.5px;font-weight:800;color:var(--ink2)}
+  .size-out b{color:var(--accent-d);font-variant-numeric:tabular-nums}
+
+  .btn-sim{
+    display:block;width:100%;margin-top:12px;padding:14px;border:0;border-radius:14px;cursor:pointer;
+    background:var(--accent-d);color:#fff;font:inherit;font-size:15px;font-weight:900;letter-spacing:-.03em;
+    box-shadow:0 8px 18px -12px rgba(21,83,76,.9);
+  }
+  .btn-sim:active{transform:scale(.99)}
+
+  /* ---------- 방염 자가체크 ---------- */
+  .check{
+    margin-top:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px 14px 14px;box-shadow:var(--shadow);
+  }
+  .check .h{display:flex;align-items:center;gap:8px}
+  .check .h .t{font-size:15.5px;font-weight:900;letter-spacing:-.035em}
+  .check .h .t2{margin-left:auto;font-size:11px;font-weight:900;color:var(--flame);background:var(--flame-soft);padding:4px 9px;border-radius:99px}
+  .check .q{margin:12px 0 7px;font-size:12.5px;font-weight:800;color:var(--ink2)}
+  .opts{display:grid;gap:6px}
+  .opt{
+    appearance:none;cursor:pointer;font:inherit;text-align:left;
+    display:flex;align-items:center;gap:9px;
+    padding:10px 11px;border-radius:12px;border:2px solid var(--line);background:#FDFBF7;
+    font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.35;letter-spacing:-.02em;
+  }
+  .opt .bx{
+    flex:none;width:17px;height:17px;border-radius:5px;border:2px solid #D6CDBF;background:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:900;
+  }
+  .opt.is-on{border-color:var(--flame);background:var(--flame-soft);color:#8C3517}
+  .opt.is-on .bx{background:var(--flame);border-color:var(--flame)}
+  .opt.is-on .bx::after{content:"✓"}
+  .verdict{
+    margin-top:12px;padding:11px 12px;border-radius:13px;
+    font-size:12.5px;font-weight:700;line-height:1.55;letter-spacing:-.02em;
+    word-break:keep-all;background:#F6F3EC;color:var(--ink2);
+    border:1px solid #EDE6DA;
+  }
+  .verdict b{display:block;font-size:13.5px;font-weight:900;margin-bottom:3px;letter-spacing:-.03em}
+  .verdict.must{background:var(--flame-soft);border-color:#F6D5C6;color:#7A3316}
+  .verdict.must b{color:#B8401A}
+  .verdict.ok{background:var(--accent-soft);border-color:#D5E9E3;color:#1F5F55}
+  .verdict.ok b{color:var(--accent-d)}
+
+  /* ---------- points ---------- */
+  .points{
+    margin-top:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .point{display:flex;gap:11px;align-items:flex-start;padding:12px 15px}
+  .point + .point{border-top:1px solid #F4EEE6}
+  .point .ico{
+    flex:none;width:32px;height:32px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background:#F7F3EC;color:var(--accent-d);
+  }
+  .point:nth-child(1) .ico{background:var(--flame-soft);color:var(--flame)}
+  .point .t{font-size:14.5px;font-weight:900;letter-spacing:-.03em;line-height:1.35}
+  .point .d{word-break:keep-all;margin-top:1px;font-size:12.5px;line-height:1.5;color:var(--ink2);font-weight:500}
+
+  /* ---------- form ---------- */
+  .form-card{
+    margin-top:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px 16px 20px;box-shadow:var(--shadow);
+  }
+  .form-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .form-head .t{font-size:17px;font-weight:900;letter-spacing:-.035em}
+  .form-head .free{
+    flex:none;margin-left:auto;padding:4px 9px;border-radius:99px;
+    background:var(--accent);color:#fff;font-size:11.5px;font-weight:900;letter-spacing:-.01em;
+  }
+  .form-note{margin:0 0 4px;font-size:12.5px;color:var(--muted);font-weight:600}
+  .picked{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    margin:10px 0 0;padding:9px 11px;border-radius:12px;
+    background:#F7FAF8;border:1px dashed #CFE2DC;
+    font-size:11.5px;font-weight:700;color:#1F5F55;line-height:1.4;
+  }
+  .picked b{font-weight:900}
+  .field{margin-top:18px}
+  .field > .lb{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  .field .lb .req{color:var(--flame);font-weight:900;margin-left:2px}
+  .field .lb .opt{color:var(--muted);font-weight:700;font-size:12px;margin-left:4px}
+  .inp{
+    display:block;width:100%;padding:13px 14px;border-radius:14px;
+    border:2px solid var(--line);background:#FDFBF7;color:var(--ink);
+    font:inherit;font-size:16px;font-weight:600;letter-spacing:-.02em;
+    transition:border-color .14s ease,background .14s ease;
+  }
+  .inp::placeholder{color:#BDB5A9;font-weight:500;font-size:14.5px}
+  .inp:focus{outline:none;border-color:var(--accent);background:#fff}
+  .inp[aria-invalid="true"]{border-color:#DE7A5E;background:#FFF8F4}
+  .err{margin:6px 2px 0;font-size:12.5px;font-weight:700;color:#C2461F}
+  .flag{margin-top:8px;padding:9px 11px;border-radius:11px;font-size:12px;font-weight:800;line-height:1.5;
+    background:var(--flame-soft);color:#8C3517;word-break:keep-all}
+
+  .submit{
+    display:block;width:100%;margin-top:22px;padding:17px 16px;border:0;border-radius:17px;
+    background:linear-gradient(140deg,#26877C 0%,#1A6058 100%);color:#fff;cursor:pointer;
+    font:inherit;font-size:17.5px;font-weight:900;letter-spacing:-.035em;
+    box-shadow:0 12px 24px -16px rgba(21,83,76,.9);
+    transition:transform .14s ease;
+  }
+  .submit:active{transform:scale(.985)}
+  .submit-note{margin-top:9px;text-align:center;font-size:12px;color:var(--muted);font-weight:600}
+
+  /* ---------- done ---------- */
+  .done{
+    margin-top:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:26px 18px 20px;box-shadow:var(--shadow);text-align:center;
+  }
+  .done .mark{
+    width:56px;height:56px;margin:0 auto;border-radius:50%;
+    background:var(--accent-soft);color:var(--accent-d);
+    display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;
+  }
+  .done h2{margin-top:12px;font-size:20px;font-weight:900;letter-spacing:-.04em}
+  .done .lead{word-break:keep-all;margin-top:6px;font-size:14px;color:var(--ink2);font-weight:600;line-height:1.6}
+  .summary{
+    margin:16px 0 0;background:#FBF8F3;border:1px solid #F1E9DF;border-radius:16px;
+    padding:12px 14px;text-align:left;
+  }
+  .summary .row{display:flex;gap:10px;padding:7px 0;font-size:13.5px}
+  .summary .row + .row{border-top:1px dashed #E9E0D4}
+  .summary .k{flex:none;width:88px;color:var(--muted);font-weight:700}
+  .summary .v{flex:1;color:var(--ink);font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+  .again{
+    margin-top:14px;width:100%;padding:13px;border-radius:14px;cursor:pointer;
+    border:2px solid var(--line);background:#fff;color:var(--ink2);
+    font:inherit;font-size:14.5px;font-weight:800;
+  }
+  .demo{margin-top:12px;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.5}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin-top:22px;padding-top:14px;border-top:1px solid #EDE6DC;
+    text-align:center;font-size:12px;line-height:1.7;color:var(--muted);font-weight:600;
+  }
+  .foot b{color:var(--ink2);font-weight:800}
+  .law{margin-top:4px;font-size:10.5px;color:#AFA79B;line-height:1.5}
+
+  @media (min-width:480px){
+    .hero h1{font-size:28px}
+    .hero .sub{font-size:15px}
+    .chip{font-size:13.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge"><span class="dot"></span>상업용 · 아파트 · 방염필증 발급</span>
+    <h1>공간에 딱 맞는 블라인드,<br><em>무료 방문 실측</em>으로 확인하세요</h1>
+    <p class="sub">식당·카페·학원·사무실부터 아파트까지, 현장 실측 후 정확한 견적을 안내해 드립니다.</p>
+  </header>
+
+  <!-- ================= 3D 시뮬레이터 ================= -->
+  <section class="sim" id="sim" aria-labelledby="simTitle">
+    <div class="sim-head">
+      <p class="t" id="simTitle">3D 블라인드 시뮬레이터</p>
+      <span class="live">실시간</span>
+    </div>
+    <p class="sim-sub">공간과 제품을 고르고 손가락으로 밀어 보세요.</p>
+
+    <div class="stage" id="stage" data-space="cafe" data-product="combi">
+      <div class="win">
+        <div class="view" id="view">
+          <div class="sun"></div>
+          <div class="clouds"><i></i><i></i><i></i></div>
+          <div class="city"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="trees"><i></i><i></i><i></i></div>
+          <div class="grnd"></div>
+        </div>
+        <div class="blind" id="blind">
+          <div class="slats" id="slats"></div>
+          <div class="fabric" id="fabric" hidden><b class="lit" id="fabricLit"></b></div>
+          <div class="cords" id="cords" hidden><i></i><i></i></div>
+          <div class="rail" id="rail"></div>
+          <div class="headbox"></div>
+        </div>
+        <div class="frame"></div>
+        <div class="shine"></div>
+      </div>
+      <div class="floor"></div>
+      <div class="floorlight" id="patch"><i id="stripes"></i></div>
+      <div class="shade" id="shade"></div>
+      <div class="sill"></div>
+      <div class="glow" id="glow"></div>
+      <div class="hud">
+        <span id="hudSpace">카페 · 통창</span>
+        <span class="lt" id="hudLight">채광 64%</span>
+      </div>
+      <div class="swatch-ring" id="swRing" aria-hidden="true"></div>
+    </div>
+
+    <p class="cl"><span class="n">1</span>공간</p>
+    <div class="chips" role="group" aria-label="공간 선택">
+      <button type="button" class="chip is-on" data-space="cafe" aria-pressed="true">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M3 21h15"/></svg>
+        상업용<span class="s">카페·식당 통창</span>
+      </button>
+      <button type="button" class="chip" data-space="office" aria-pressed="false">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.5 20V6.8L12 3.5l7.5 3.3V20"/><path d="M3 20h18"/><path d="M8.6 9.8h1.6M13.8 9.8h1.6M8.6 13.2h1.6M13.8 13.2h1.6"/></svg>
+        사무실·학원<span class="s">업무 공간</span>
+      </button>
+      <button type="button" class="chip" data-space="home" aria-pressed="false">
+        <svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20H4z"/><path d="M9.6 20v-6h4.8v6"/></svg>
+        아파트<span class="s">거실·주거</span>
+      </button>
+    </div>
+
+    <p class="cl"><span class="n">2</span>제품</p>
+    <div class="chips" role="group" aria-label="제품 선택">
+      <button type="button" class="chip is-on" data-product="combi" aria-pressed="true">콤비<span class="s">이중 직조</span></button>
+      <button type="button" class="chip" data-product="roll" aria-pressed="false">롤스크린<span class="s">암막·방염</span></button>
+      <button type="button" class="chip" data-product="venetian" aria-pressed="false">베네시칸<span class="s">우드·알루</span></button>
+    </div>
+
+    <p class="cl"><span class="n">3</span>색상</p>
+    <div class="swatches" role="group" aria-label="색상 선택">
+      <button type="button" class="sw" data-color="white" aria-pressed="false"><span class="c" style="background:#F7F5F0"></span><span class="l">화이트</span></button>
+      <button type="button" class="sw is-on" data-color="ivory" aria-pressed="true"><span class="c" style="background:#E8DCC6"></span><span class="l">아이보리</span></button>
+      <button type="button" class="sw" data-color="walnut" aria-pressed="false"><span class="c" style="background:#8B6440"></span><span class="l">우드월넛</span></button>
+      <button type="button" class="sw" data-color="charcoal" aria-pressed="false"><span class="c" style="background:#585D63"></span><span class="l">차콜</span></button>
+    </div>
+
+    <div class="slider">
+      <div class="sl-head"><span>4 · 내림 정도</span><b id="covVal">65%</b></div>
+      <input type="range" id="cov" min="0" max="100" step="1" value="65" aria-label="블라인드 내림 정도">
+    </div>
+    <div class="slider">
+      <div class="sl-head"><span id="angLabel">5 · 슬랫 각도 (채광)</span><b id="angVal">50%</b></div>
+      <input type="range" id="ang" min="0" max="100" step="1" value="50" aria-label="슬랫 각도와 채광량">
+    </div>
+
+    <div class="size-row">
+      <span class="lb2">창 크기</span>
+      <label><input id="wM" type="number" inputmode="decimal" min="0.3" max="30" step="0.1" value="6.0" aria-label="창 가로 길이 미터"><span class="u">m</span></label>
+      <span class="u" aria-hidden="true">×</span>
+      <label><input id="hM" type="number" inputmode="decimal" min="0.3" max="10" step="0.1" value="2.4" aria-label="창 높이 미터"><span class="u">m</span></label>
+      <span class="size-out">약 <b id="areaVal">14.4</b>㎡</span>
+    </div>
+
+    <button type="button" class="btn-sim" id="fillForm">이 사양으로 실측 신청 →</button>
+  </section>
+
+  <!-- ================= 방염 10초 체크 ================= -->
+  <section class="check" id="check" aria-labelledby="chkTitle">
+    <div class="h">
+      <p class="t" id="chkTitle">방염, 우리 가게는 대상일까요?</p>
+      <span class="t2">10초 체크</span>
+    </div>
+    <p class="q">해당하는 곳을 모두 골라 주세요</p>
+    <div class="opts" id="chkOpts">
+      <button type="button" class="opt" data-k="food" aria-pressed="false"><span class="bx"></span>음식점·카페·제과점 (매장 100㎡ 이상)</button>
+      <button type="button" class="opt" data-k="multi" aria-pressed="false"><span class="bx"></span>노래연습장·PC방·고시원·학원(수용 100명 이상)</button>
+      <button type="button" class="opt" data-k="med" aria-pressed="false"><span class="bx"></span>의원·병원·요양시설·숙박업</button>
+      <button type="button" class="opt" data-k="high" aria-pressed="false"><span class="bx"></span>11층 이상 건물 (아파트 제외)</button>
+      <button type="button" class="opt" data-k="plain" aria-pressed="false"><span class="bx"></span>일반 사무실·매장, 아파트 (위 항목 없음)</button>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite">
+      <b>체크하면 바로 알려 드려요</b>
+      「소방시설법」 시행령 제30조는 방염성능기준 이상의 실내장식물을 설치해야 하는 시설을 정하고, 제31조는 그 대상 물품에 <b style="display:inline;font-size:inherit">‘창문에 설치하는 커튼류(블라인드 포함)’</b>를 넣고 있습니다.
+    </div>
+  </section>
+
+  <section class="points" aria-label="핵심 안내">
+    <div class="point">
+      <div class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M12.9 2c.2 2.3-.3 3.9-1.5 5.3-1.5 1.8-3.4 3.5-3.4 6.3A6.3 6.3 0 0 0 12 20a6.3 6.3 0 0 0 6-6.4c0-2.7-1.8-4.5-3.4-6.2-.6-.7-1.2-1.4-1.6-2.2-1 1.5-1.3 2.7-1.2 4 .1 1.2-.4 1.9-1 2.1-.7 2.2-2 3.4-2.6 3.8 1.4-1 2.2-2.6 2.4-4.4.2-2.4.6-5.2 2.3-8.7z"/><path fill="currentColor" opacity=".45" d="M11.3 11.5c.6 1 .9 2 .9 3.1a2.9 2.9 0 0 1-5.8 0c0-1.7 1.1-2.9 2.2-4.2 1.1 1.3 2.1-.1 2.7 1.1z"/></svg>
+      </div>
+      <div>
+        <p class="t">방염 인증 &amp; 필증 발급</p>
+        <p class="d">다중이용업소·학원·의원·상업시설 소방 기준 충족 방염 원단·필증 발급 가능</p>
+      </div>
+    </div>
+    <div class="point">
+      <div class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 20V6.8L12 3.5l7.5 3.3V20"/><path d="M2.5 20h19"/><path d="M8.5 9.6h1.6M13.9 9.6h1.6M8.5 13h1.6M13.9 13h1.6M10.6 20v-3.2h2.8V20"/></svg>
+      </div>
+      <div>
+        <p class="t">상업용 · 아파트용 맞춤</p>
+        <p class="d">매장·오피스 대형 창, 전동/롤스크린/콤비/우드·알루미늄까지 공간별 제안</p>
+      </div>
+    </div>
+    <div class="point">
+      <div class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="8.2" width="19" height="7.6" rx="2"/><path d="M7 8.2v3.4M11 8.2v4.4M15 8.2v3.4M19 8.2v4.4"/></svg>
+      </div>
+      <div>
+        <p class="t">무료 방문 실측</p>
+        <p class="d">창문 크기·설치 환경 확인 후 과잉 없이 필요한 사양만 견적 안내</p>
+      </div>
+    </div>
+  </section>
+
+  <form class="form-card" id="apply" novalidate>
+    <div class="form-head">
+      <p class="t">무료 방문 실측 신청</p>
+      <span class="free">무료</span>
+    </div>
+    <p class="form-note">30초면 됩니다. 확인 후 담당자가 연락드립니다.</p>
+    <p class="picked" id="picked" hidden></p>
+
+    <div class="field" id="f-space">
+      <span class="lb" id="lb-space">1. 설치 공간<span class="req">*</span></span>
+      <div class="chips" role="group" aria-labelledby="lb-space">
+        <button type="button" class="chip" data-val="상업용(식당·카페·매장)">상업용<span class="s">식당·카페·매장</span></button>
+        <button type="button" class="chip" data-val="사무실·학원·병원">사무실·학원<span class="s">병원 포함</span></button>
+        <button type="button" class="chip" data-val="아파트·주거용">아파트<span class="s">주거용</span></button>
+      </div>
+      <p class="err" id="err-space" hidden>설치 공간을 선택해 주세요.</p>
+    </div>
+
+    <div class="field" id="f-flame">
+      <span class="lb" id="lb-flame">2. 방염 필요 여부</span>
+      <div class="chips" role="group" aria-labelledby="lb-flame">
+        <button type="button" class="chip" data-val="방염 필수(필증 필요)">방염 필수<span class="s">필증 필요</span></button>
+        <button type="button" class="chip" data-val="일반 제품">일반 제품<span class="s">방염 불필요</span></button>
+        <button type="button" class="chip" data-val="잘 모름(상담 필요)">잘 모름<span class="s">상담 필요</span></button>
+      </div>
+      <p class="flag" id="flameFlag" hidden></p>
+    </div>
+
+    <div class="field" id="f-area">
+      <label class="lb" for="area">3. 설치 지역 <span class="req">*</span></label>
+      <input class="inp" id="area" name="area" type="text" inputmode="text" autocomplete="address-level2"
+             placeholder="예: 남양주시 다산동 / 구리시 인창동">
+      <p class="err" id="err-area" hidden>설치 지역을 시/구/동까지 적어 주세요.</p>
+    </div>
+
+    <div class="field" id="f-window">
+      <label class="lb" for="window">4. 창문 수 / 대략 크기</label>
+      <input class="inp" id="window" name="window" type="text" inputmode="text"
+             placeholder="예: 큰 창 3면, 약 6m">
+    </div>
+
+    <div class="field" id="f-when">
+      <span class="lb" id="lb-when">5. 희망 설치 시기</span>
+      <div class="chips" role="group" aria-labelledby="lb-when">
+        <button type="button" class="chip" data-val="즉시(1~2주 내)">즉시<span class="s">1~2주 내</span></button>
+        <button type="button" class="chip" data-val="한 달 이내">한 달 이내<span class="s">&nbsp;</span></button>
+        <button type="button" class="chip" data-val="견적만 먼저">견적만 먼저<span class="s">&nbsp;</span></button>
+      </div>
+    </div>
+
+    <div class="field" id="f-phone">
+      <label class="lb" for="phone">6. 연락처 <span class="req">*</span></label>
+      <input class="inp num" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel"
+             maxlength="13" placeholder="010-0000-0000">
+      <p class="err" id="err-phone" hidden>휴대폰 번호를 정확히 입력해 주세요.</p>
+    </div>
+
+    <button class="submit" type="submit">무료 방문 실측 신청하기</button>
+    <p class="submit-note">방문 실측과 견적은 비용이 들지 않습니다.</p>
+  </form>
+
+  <section class="done" id="done" hidden aria-live="polite" tabindex="-1">
+    <div class="mark" aria-hidden="true">✓</div>
+    <h2>신청이 접수되었습니다</h2>
+    <p class="lead">남겨 주신 내용을 확인하고<br>담당자가 순서대로 연락드리겠습니다.</p>
+    <div class="summary" id="summary"></div>
+    <button class="again" type="button" id="again">다시 작성하기</button>
+    <p class="demo">※ 시연용 페이지입니다. 입력한 내용은 외부로 전송되지 않습니다.</p>
+  </section>
+
+  <footer class="foot">
+    <b>운영: ㈜고메트립</b> · 상업·주거 블라인드 실측 상담 접수
+    <p class="law">방염 기준: 「소방시설 설치 및 관리에 관한 법률」 제20조, 같은 법 시행령 제30조·제31조</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ================= 상태 ================= */
+  var S = {
+    space:"cafe", product:"combi", color:"ivory",
+    cov:65, ang:50, w:6.0, h:2.4
+  };
+  var SPACE_NAME = { cafe:"카페 · 통창", office:"사무실 · 학원", home:"아파트 거실" };
+  var SPACE_FORM = { cafe:"상업용(식당·카페·매장)", office:"사무실·학원·병원", home:"아파트·주거용" };
+  var PRODUCT_NAME = { combi:"콤비", roll:"롤스크린", venetian:"베네시안" };
+  var COLOR = {
+    white:   { hi:"#FBFAF7", lo:"#EEEAE2", edge:"#D9D4CA", label:"화이트" },
+    ivory:   { hi:"#F3EBDC", lo:"#E4D6BD", edge:"#CDBC9E", label:"아이보리" },
+    walnut:  { hi:"#A87C53", lo:"#8A6440", edge:"#684A2F", label:"우드월넛" },
+    charcoal:{ hi:"#70757B", lo:"#585D63", edge:"#3E4348", label:"차콜" }
+  };
+
+  var stage = $("stage"), view = $("view"), slatsBox = $("slats"),
+      fabric = $("fabric"), fabricLit = $("fabricLit"), cords = $("cords"), rail = $("rail"), patch = $("patch"),
+      stripes = $("stripes"), glow = $("glow"), shade = $("shade"),
+      hudSpace = $("hudSpace"), hudLight = $("hudLight"), swRing = $("swRing");
+
+  /* ================= 슬랫 생성 ================= */
+  var SLAT_N = 20;
+  var slats = [];
+  for (var i = 0; i < SLAT_N; i++) {
+    var d = document.createElement("div");
+    d.className = "slat";
+    d.style.top = "0%";
+    slatsBox.appendChild(d);
+    slats.push(d);
+  }
+
+  function paintRanges(){
+    ["cov","ang"].forEach(function(id){
+      var r = $(id), min = +r.min, max = +r.max, v = +r.value;
+      r.style.setProperty("--fill", ((v - min) / (max - min) * 100) + "%");
+    });
+  }
+
+  /* ================= 렌더 ================= */
+  function render(){
+    var c = COLOR[S.color];
+    stage.setAttribute("data-space", S.space);
+    stage.setAttribute("data-product", S.product);
+    stage.style.setProperty("--s-hi", c.hi);
+    stage.style.setProperty("--s-lo", c.lo);
+    stage.style.setProperty("--s-edge", c.edge);
+
+    var cov = S.cov / 100;       // 0 = 올림, 1 = 완전히 내림
+    var open = S.ang / 100;      // 0 = 닫힘(차단), 1 = 활짝 열림
+    var isVen = (S.product === "venetian");
+    var isCombi = (S.product === "combi");
+
+    /* --- 슬랫 / 원단 --- */
+    if (isVen){
+      fabric.hidden = true;
+      cords.hidden = false;
+      rail.style.display = "block";
+      var slatH = 3.4;                                  // %
+      var total = cov * 100;                            // 전체 높이 %
+      var span = Math.max(total - slatH, 0.4);
+      var step = span / (SLAT_N - 1);
+      var tilt = open * 66;                             // 0~66도
+      for (var i = 0; i < SLAT_N; i++){
+        var s = slats[i];
+        s.style.display = "block";
+        s.style.top = (i * step).toFixed(2) + "%";
+        s.style.height = (step * 1.04).toFixed(2) + "%";
+        s.style.transform = "rotateX(" + tilt.toFixed(1) + "deg)";
+        s.style.opacity = cov < 0.04 ? "0" : "1";
+      }
+      cords.style.height = Math.max(total, 0) + "%";
+      cords.style.opacity = cov < 0.04 ? "0" : "1";
+      rail.style.top = Math.max(total - 2.6, 0) + "%";
+      rail.style.opacity = cov < 0.04 ? "0" : "1";
+    } else {
+      cords.hidden = true;
+      for (var j = 0; j < SLAT_N; j++){ slats[j].style.display = "none"; }
+      fabric.hidden = (cov < 0.02);
+      fabric.style.height = (cov * 100) + "%";
+      rail.style.display = "block";
+      rail.style.top = Math.max(cov * 100 - 2.6, 0) + "%";
+      rail.style.opacity = cov < 0.02 ? "0" : "1";
+      if (isCombi){
+        fabric.style.backgroundPositionY = (open * 8).toFixed(1) + "px";
+      } else {
+        fabric.style.backgroundPositionY = "0";
+      }
+      fabricLit.style.opacity = (open * (isCombi ? 0.55 : 0.85)).toFixed(3);
+    }
+
+    /* --- 채광 계산 --- */
+    var L;
+    if (isVen)       L = (1 - cov) + cov * (0.10 + 0.62 * open);
+    else if (isCombi)L = (1 - cov) + cov * (0.11 + 0.52 * open);
+    else             L = (1 - cov) + cov * (0.04 + 0.20 * open);
+    L = Math.max(0.04, Math.min(1, L));
+
+    view.style.filter = "brightness(" + (0.66 + 0.42 * L).toFixed(3) + ")";
+    glow.style.opacity = (0.08 + 0.72 * L).toFixed(3);
+    patch.style.opacity = (0.06 + 0.94 * L).toFixed(3);
+    shade.style.opacity = Math.max(0, (1 - L) * 0.95).toFixed(3);
+
+    var stripeOp;
+    if (isVen)        stripeOp = cov * (1 - open * 0.5) * 0.8;
+    else if (isCombi) stripeOp = cov * 0.20;
+    else              stripeOp = 0;
+    stripes.style.opacity = stripeOp.toFixed(3);
+
+    /* --- HUD --- */
+    hudSpace.textContent = SPACE_NAME[S.space];
+    hudLight.textContent = "채광 " + Math.round(L * 100) + "%";
+    swRing.style.background = c.lo;
+
+    $("covVal").textContent = S.cov + "%";
+    $("angVal").textContent = S.ang + "%";
+    $("areaVal").textContent = areaText();
+    $("angLabel").textContent = isVen ? "5 · 슬랫 각도 (채광)" : "5 · 원단 투과 (채광)";
+    paintRanges();
+    updatePicked();
+  }
+
+  /* ================= 시뮬레이터 컨트롤 ================= */
+  Array.prototype.forEach.call(document.querySelectorAll(".chip[data-space]"), function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".chip[data-space]").forEach(function(x){
+        var on = x === b;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      S.space = b.getAttribute("data-space");
+      setFormChip("f-space", SPACE_FORM[S.space]);
+      render();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chip[data-product]"), function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".chip[data-product]").forEach(function(x){
+        var on = x === b;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      S.product = b.getAttribute("data-product");
+      render();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".sw"), function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".sw").forEach(function(x){
+        var on = x === b;
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      S.color = b.getAttribute("data-color");
+      render();
+    });
+  });
+
+  $("cov").addEventListener("input", function(){ S.cov = +this.value; render(); });
+  $("ang").addEventListener("input", function(){ S.ang = +this.value; render(); });
+
+  $("wM").addEventListener("input", function(){ S.w = Math.max(0, parseFloat(this.value) || 0); render(); });
+  $("hM").addEventListener("input", function(){ S.h = Math.max(0, parseFloat(this.value) || 0); render(); });
+
+  /* ================= 창 크기 → 폼 ================= */
+  function areaText(){
+    var a = S.w * S.h;
+    return (Math.round(a * 10) / 10).toFixed(1);
+  }
+
+  /* ================= 폼 연동 ================= */
+  var form = $("apply"), done = $("done"), summary = $("summary");
+  var picked = $("picked"), flameFlag = $("flameFlag");
+  var F = { space:"", flame:"", when:"" };
+
+  function chipIn(fieldId){
+    return document.querySelectorAll("#" + fieldId + " .chip");
+  }
+  function selectChip(fieldId, val){
+    var list = chipIn(fieldId), found = null;
+    Array.prototype.forEach.call(list, function(c){
+      if (c.getAttribute("data-val") === val) found = c;
+    });
+    Array.prototype.forEach.call(list, function(c){
+      var on = (c === found);
+      c.classList.toggle("is-on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    return found;
+  }
+  /* 자동 선택은 폼 값만 바꾸고, 사용자가 직접 누르면 플래그를 띄운다 */
+  function setFormChip(fieldId, val, fromUser){
+    var found = selectChip(fieldId, val);
+    if (fieldId === "f-space" && found) { F.space = val; show("err-space", false); }
+    if (fieldId === "f-flame" && found) {
+      F.flame = val;
+      if (val === "방염 필수(필증 필요)"){
+        flameFlag.hidden = false;
+        flameFlag.textContent = "선택하신 시설은 창문 블라인드가 방염대상물품입니다. 방염 원단과 필증 사본을 함께 준비해 드립니다.";
+      } else if (val === "일반 제품"){
+        flameFlag.hidden = false;
+        flameFlag.textContent = "일반 원단으로 진행합니다. 소방 검사·보험 조건이 있는 현장은 상담 때 말씀해 주세요.";
+      } else {
+        flameFlag.hidden = true;
+      }
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("#apply .chips .chip"), function(c){
+    c.setAttribute("aria-pressed", "false");
+    c.addEventListener("click", function(){
+      var field = c.closest(".field");
+      var val = c.getAttribute("data-val");
+      setFormChip(field.id, val, true);
+      if (field.id === "f-when") F.when = val;
+    });
+  });
+
+  function show(id, on){ var e = $(id); if (e) e.hidden = !on; }
+  function invalid(el, on){ el.setAttribute("aria-invalid", on ? "true" : "false"); }
+
+  function updatePicked(){
+    var parts = [PRODUCT_NAME[S.product], COLOR[S.color].label];
+    var txt = parts.join(" · ");
+    if (S.w && S.h) txt += " · " + S.w + "m × " + S.h + "m";
+    picked.hidden = false;
+    picked.innerHTML = "시뮬레이터에서 고른 사양: <b>" + SPACE_NAME[S.space] + " / " + txt + "</b>";
+  }
+
+  /* "이 사양으로 신청" → 폼 채우고 이동 */
+  $("fillForm").addEventListener("click", function(){
+    setFormChip("f-space", SPACE_FORM[S.space], false);
+    var w = $("window");
+    w.value = "가로 " + S.w + "m × 높이 " + S.h + "m (약 " + areaText() + "㎡) · " + PRODUCT_NAME[S.product] + " · " + COLOR[S.color].label;
+    w.style.borderColor = "";
+    if (verdictState === "must") setFormChip("f-flame", "방염 필수(필증 필요)", false);
+    else if (verdictState === "ok") setFormChip("f-flame", "일반 제품", false);
+    $("area").scrollIntoView({block:"center", behavior:"smooth"});
+    setTimeout(function(){ try { $("area").focus({preventScroll:true}); } catch(e){} }, 320);
+  });
+
+  /* ================= 방염 10초 체크 ================= */
+  var picks = {};
+  var verdict = $("verdict");
+  var verdictState = "none";
+
+  var MSG = {
+    none: {
+      cls: "", title: "체크하면 바로 알려 드려요",
+      body: "「소방시설법」 시행령 제30조는 방염성능기준 이상의 실내장식물을 설치해야 하는 시설을 정하고, 제31조는 그 대상 물품에 ‘창문에 설치하는 커튼류(블라인드 포함)’를 넣고 있습니다."
+    },
+    must: {
+      cls: "must", title: "방염필증 필수 대상입니다",
+      body: "창문 블라인드가 방염대상물품입니다. 방염 성능을 확인한 원단과 방염필증 사본을 드리고, 소방 검사 때 제출할 수 있게 준비합니다."
+    },
+    ok: {
+      cls: "ok", title: "법정 의무 대상은 아닙니다",
+      body: "일반 원단으로도 설치가 가능합니다. 다만 소방 검사·보험·관리규정에서 요구하는 현장은 방염 원단을 선택하시는 편이 안전합니다."
+    }
+  };
+
+  function recompute(){
+    var must = !!(picks.food || picks.multi || picks.med || picks.high);
+    var onlyPlain = !!picks.plain && !must;
+    verdictState = must ? "must" : (onlyPlain ? "ok" : "none");
+    var m = MSG[verdictState];
+    verdict.className = "verdict" + (m.cls ? " " + m.cls : "");
+    verdict.innerHTML = "<b>" + m.title + "</b>" + m.body;
+
+    if (verdictState === "must") setFormChip("f-flame", "방염 필수(필증 필요)", false);
+    else if (verdictState === "ok") setFormChip("f-flame", "일반 제품", false);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("#chkOpts .opt"), function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-k");
+      if (k === "plain"){
+        if (!picks.plain){
+          picks = { plain:true };
+        } else {
+          picks = {};
+        }
+      } else {
+        delete picks.plain;
+        picks[k] = !picks[k];
+        if (!picks[k]) delete picks[k];
+      }
+      Array.prototype.forEach.call(document.querySelectorAll("#chkOpts .opt"), function(x){
+        var on = !!picks[x.getAttribute("data-k")];
+        x.classList.toggle("is-on", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      recompute();
+    });
+  });
+
+  /* ================= 폼 검증·제출 ================= */
+  var area = $("area"), phone = $("phone");
+
+  area.addEventListener("input", function(){
+    if (area.value.trim().length >= 2){ show("err-area", false); invalid(area, false); }
+  });
+
+  phone.addEventListener("input", function(){
+    var d = phone.value.replace(/\D/g, "").slice(0, 11);
+    var out = d;
+    if (d.length > 7) out = d.slice(0,3) + "-" + d.slice(3,7) + "-" + d.slice(7);
+    else if (d.length > 3) out = d.slice(0,3) + "-" + d.slice(3);
+    phone.value = out;
+    if (d.length >= 10){ show("err-phone", false); invalid(phone, false); }
+  });
+
+  function phoneOk(v){ return /^01[016789]\d{7,8}$/.test(v.replace(/\D/g, "")); }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var firstBad = null;
+
+    if (!F.space){ show("err-space", true); firstBad = firstBad || document.querySelector("#f-space .chip"); }
+    else show("err-space", false);
+
+    if (area.value.trim().length < 2){ show("err-area", true); invalid(area, true); firstBad = firstBad || area; }
+    else { show("err-area", false); invalid(area, false); }
+
+    if (!phoneOk(phone.value)){ show("err-phone", true); invalid(phone, true); firstBad = firstBad || phone; }
+    else { show("err-phone", false); invalid(phone, false); }
+
+    if (firstBad){
+      try { firstBad.scrollIntoView({block:"center", behavior:"smooth"}); } catch(e){}
+      if (firstBad.focus) firstBad.focus({preventScroll:true});
+      return;
+    }
+
+    summary.innerHTML = "";
+    var rows = [
+      ["설치 공간", F.space],
+      ["방염 여부", F.flame || "미선택(상담 시 확인)"],
+      ["설치 지역", area.value.trim()],
+      ["창문 / 크기", $("window").value.trim() || "미기재(실측 시 확인)"],
+      ["설치 시기", F.when || "미선택(상담 시 확인)"],
+      ["연락처", phone.value]
+    ];
+    rows.forEach(function(r){
+      var row = document.createElement("div");
+      row.className = "row";
+      var k = document.createElement("span"); k.className = "k"; k.textContent = r[0];
+      var v = document.createElement("span"); v.className = "v"; v.textContent = r[1] || "—";
+      row.appendChild(k); row.appendChild(v); summary.appendChild(row);
+    });
+
+    form.hidden = true;
+    done.hidden = false;
+    try { done.focus({preventScroll:true}); } catch(e){}
+    window.scrollTo({top: done.getBoundingClientRect().top + window.scrollY - 12, behavior:"smooth"});
+  });
+
+  $("again").addEventListener("click", function(){
+    done.hidden = true; form.hidden = false;
+    form.reset();
+    F = { space:"", flame:"", when:"" };
+    Array.prototype.forEach.call(form.querySelectorAll(".chip"), function(c){
+      c.classList.remove("is-on"); c.setAttribute("aria-pressed","false");
+    });
+    show("err-space", false); show("err-area", false); show("err-phone", false);
+    flameFlag.hidden = true;
+    invalid(area, false); invalid(phone, false);
+    window.scrollTo({top: form.getBoundingClientRect().top + window.scrollY - 12, behavior:"smooth"});
+  });
+
+  /* ================= 시작 ================= */
+  render();
+})();
+</script>
+</body>
+</html>
