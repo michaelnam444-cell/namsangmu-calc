@@ -65,6 +65,8 @@
   .big-val{display:flex;align-items:baseline;gap:4px;justify-content:center;flex:1;font-size:32px;font-weight:900;letter-spacing:-.05em;color:var(--ink)}
   .big-val .u{font-size:16px;font-weight:800;color:var(--ink2)}
   input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:0}
+  input[type=range]:focus{outline:none}
+  input[type=range]:focus-visible{outline:2px solid #F7C69B;outline-offset:4px;border-radius:99px}
   input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--orange) var(--fill,25%),#FFEDDC var(--fill,25%))}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid var(--orange);margin-top:-10px;box-shadow:0 3px 8px -2px rgba(190,120,70,.5)}
   input[type=range]::-moz-range-track{height:10px;border-radius:99px;background:#FFEDDC}
@@ -151,7 +153,7 @@
   .ck .h{display:flex;align-items:flex-start;gap:9px}
   .ck .box{flex:none;margin-top:1px;width:23px;height:23px;border-radius:8px;border:2px solid #E6D5C5;background:#FFFCF8;color:transparent;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;transition:all .14s ease}
   .ck .tt{font-size:15px;font-weight:900;letter-spacing:-.03em;word-break:keep-all;line-height:1.4}
-  .ck .why{margin:8px 0 0 32px;font-size:13px;font-weight:600;color:var(--ink2);line-height:1.62;word-break:keep-all}
+  .ck .why{display:block;margin:8px 0 0 32px;font-size:13px;font-weight:600;color:var(--ink2);line-height:1.62;word-break:keep-all;text-align:left}
   .ck .law{display:block;margin:6px 0 0 32px;font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.5}
   .ck.done{border-color:#BFE9DC;background:#F7FDFB}
   .ck.done .box{background:var(--mint);border-color:var(--mint);color:#fff}
@@ -343,7 +345,7 @@
   <div class="ck-list" id="ckList">
     <button class="ck" type="button">
       <span class="h"><span class="box">✓</span><span class="tt">1. 예상매출액 산정서, 종이로 받았나</span></span>
-      <span class="why">“월 2,500만 원 나온다”는 말만 들었다면, 그 숫자의 근거를 서면으로 달라고 하세요. 예상매출 정보는 서면으로 줘야 하고, 중소기업이 아니거나 가맹점 100개 이상인 본사는 계약할 때 예상매출액의 범위와 산출 근거를 적은 산정서를 반드시 줘야 합니다. 범위의 최고액은 최저액의 1.7배를 넘을 수 없습니다.</span>
+      <span class="why">“월 <span id="ckSales">2,500</span>만 원 나온다”는 말만 들었다면, 그 숫자의 근거를 서면으로 달라고 하세요. 예상매출 정보는 서면으로 줘야 하고, 중소기업이 아니거나 가맹점 100개 이상인 본사는 계약할 때 예상매출액의 범위와 산출 근거를 적은 산정서를 반드시 줘야 합니다. 범위의 최고액은 최저액의 1.7배를 넘을 수 없습니다.</span>
       <span class="law">가맹사업법 제9조③·⑤, 시행령 제9조③</span>
     </button>
 
@@ -564,6 +566,7 @@
     el("resBox").classList.toggle("bad", neg);
     el("resLabel").textContent = neg ? "본사 숫자대로 해도 적자" : "실제로 남는 돈";
     el("netVal").textContent = fmt(r.net);
+    el("ckSales").textContent = S.sales.toLocaleString("ko-KR");
     el("cap").textContent = "월 매출 " + S.sales.toLocaleString("ko-KR") + "만 원 기준 · 내 월급·세금·이자 빼고";
 
     el("payback").innerHTML = r.payback
