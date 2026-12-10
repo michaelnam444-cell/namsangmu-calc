@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부재중 전화 30초 자동 응답 데모 · 누수·설비</title>
+<meta name="description" content="현장 작업 중 걸려온 전화, 30초 안에 고객에게 링크가 자동 발송되어 증상·건물·방문시기·연락처가 정리됩니다. 체험용 데모 화면.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="부재중 전화 30초 자동 응답 데모 (누수·설비)">
+<meta property="og:description" content="고객이 받는 화면을 그대로 체험해 보세요. 4개만 고르면 접수 끝, 사장님 카톡으로 요약이 도착합니다.">
+<meta name="theme-color" content="#FFF8F0">
+<style>
+  :root{
+    --cream:#FFF8F0;
+    --cream2:#FFF1E2;
+    --card:#FFFFFF;
+    --ink:#2A2B33;
+    --ink2:#5B5C68;
+    --muted:#8E8F9B;
+    --blue:#1F7AE0;
+    --blue-d:#1259AE;
+    --blue-soft:#EAF3FE;
+    --mint:#1FA97F;
+    --mint-soft:#E7F7F1;
+    --line:#ECE3D8;
+    --line2:#E4E7EF;
+    --radius:22px;
+    --shadow:0 10px 26px -16px rgba(50,60,90,.35);
+  }
+  *{box-sizing:border-box}
+  *[hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(120% 60% at 50% 0%, #FFFDFA 0%, var(--cream) 45%, #FFF3E4 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Malgun Gothic",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    letter-spacing:-.015em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 14px 44px}
+  h1,h2,h3,p{margin:0}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* ---------- demo badge ---------- */
+  .badge-bar{
+    position:sticky;top:0;z-index:20;
+    margin:0 -14px 14px;padding:9px 14px;
+    background:rgba(42,43,51,.94);
+    color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.02em;
+    display:flex;gap:7px;align-items:center;justify-content:center;text-align:center;
+    backdrop-filter:blur(6px);
+  }
+  .badge-bar .dot{width:7px;height:7px;border-radius:50%;background:#FFC24B;flex:none;animation:blink 1.6s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* ---------- hero: customer message ---------- */
+  .phone{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .msg-top{
+    padding:15px 18px 14px;
+    background:linear-gradient(180deg,#EAF3FE 0%,#F7FBFF 100%);
+    border-bottom:1px solid #DCE9F8;
+  }
+  .msg-top .who{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .msg-top .logo{
+    width:30px;height:30px;border-radius:9px;flex:none;
+    background:var(--blue);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:900;letter-spacing:-.04em;
+  }
+  .msg-top .shop{font-size:13.5px;font-weight:800;color:#2C4B72}
+  .msg-top .tag{
+    margin-left:auto;font-size:11px;font-weight:700;color:#7A8AA3;
+    background:#fff;border:1px solid #DCE9F8;border-radius:99px;padding:3px 8px;white-space:nowrap;
+  }
+  .msg-bubble{
+    background:#fff;border-radius:14px;border:1px solid #DCE9F8;
+    padding:13px 14px;
+  }
+  .msg-bubble .q{font-size:17.5px;font-weight:900;line-height:1.35;letter-spacing:-.035em;color:#14355C;word-break:keep-all}
+  .msg-bubble .a{margin-top:7px;font-size:14px;line-height:1.5;color:#42546B;font-weight:600;word-break:keep-all}
+
+  /* ---------- form ---------- */
+  .form{padding:16px 18px 18px}
+  .meta{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .meta .t{font-size:13px;font-weight:800;color:var(--ink2)}
+  .meta .tm{
+    margin-left:auto;font-size:11.5px;font-weight:700;color:var(--blue-d);
+    background:var(--blue-soft);border-radius:99px;padding:3px 9px;white-space:nowrap;
+  }
+  .field{margin-bottom:15px}
+  .field:last-of-type{margin-bottom:13px}
+  .field .lab{display:flex;align-items:baseline;gap:6px;margin-bottom:7px}
+  .field .n{
+    width:17px;height:17px;border-radius:50%;background:#F1F3F8;color:#6E7280;
+    font-size:10.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex:none;
+    transform:translateY(1px);
+  }
+  .field .tx{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .chips.c3{grid-template-columns:1fr 1fr 1fr}
+  .chips.c2-3{grid-template-columns:1fr 1fr}
+  .chip{
+    appearance:none;-webkit-appearance:none;
+    font:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.02em;
+    color:var(--ink2);background:#fff;
+    border:1.5px solid var(--line2);border-radius:13px;
+    padding:11px 8px;cursor:pointer;text-align:center;
+    transition:border-color .12s,background .12s,color .12s,transform .06s;
+    line-height:1.3;word-break:keep-all;
+  }
+  .chip:active{transform:scale(.985)}
+  .chip[aria-pressed="true"]{
+    border-color:var(--blue);background:var(--blue-soft);color:var(--blue-d);
+    box-shadow:inset 0 0 0 1px var(--blue);
+  }
+  .chip .em{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:1px}
+  .chip[aria-pressed="true"] .em{color:var(--blue-d);opacity:.75}
+
+  .input{
+    width:100%;font:inherit;font-size:16px;font-weight:700;letter-spacing:0;
+    color:var(--ink);background:#fff;
+    border:1.5px solid var(--line2);border-radius:13px;
+    padding:13px 14px;outline:none;
+  }
+  .input::placeholder{color:#B4B7C2;font-weight:600;letter-spacing:-.01em}
+  .input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,122,224,.12)}
+  .hint{margin-top:6px;font-size:11.5px;color:var(--muted);font-weight:600}
+
+  .cta{
+    display:block;width:100%;margin-top:3px;
+    font:inherit;font-size:16.5px;font-weight:900;letter-spacing:-.03em;color:#fff;
+    background:var(--blue);border:0;border-radius:15px;padding:15px 16px;cursor:pointer;
+    box-shadow:0 8px 18px -10px rgba(31,122,224,.75);
+    transition:background .12s,opacity .12s;
+  }
+  .cta:disabled{background:#B9C0CE;box-shadow:none;cursor:not-allowed}
+  .cta:not(:disabled):active{background:var(--blue-d)}
+  .under{margin-top:8px;text-align:center;font-size:11.5px;color:var(--muted);font-weight:600}
+
+  /* ---------- result ---------- */
+  .result{margin-top:14px;border-top:1px dashed var(--line2);padding-top:15px;animation:pop .28s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .done{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .done .ok{
+    width:26px;height:26px;border-radius:50%;background:var(--mint-soft);color:var(--mint);
+    display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;flex:none;
+  }
+  .done .dt{font-size:15px;font-weight:900;letter-spacing:-.03em}
+  .done .ds{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
+  .kakao{
+    background:#FAF7F1;border:1px solid #EDE6DA;border-radius:16px;padding:13px 13px 11px;
+  }
+  .kakao .kt{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#8A7C65;margin-bottom:9px}
+  .kakao .kt .sq{width:8px;height:8px;border-radius:2px;background:#F7C948}
+  .bub{
+    background:#fff;border-radius:12px;border-top-left-radius:4px;
+    padding:11px 13px;font-size:13.5px;line-height:1.62;color:#33343C;
+    box-shadow:0 1px 2px rgba(60,50,30,.06);
+  }
+  .bub + .bub{margin-top:7px}
+  .bub .kv{display:flex;gap:8px}
+  .bub .k{color:#8B8D99;font-weight:700;min-width:62px;flex:none}
+  .bub .v{font-weight:800;color:#22232B;word-break:break-all}
+  .bub .hd{font-weight:900;color:#1259AE;margin-bottom:5px;letter-spacing:-.02em}
+  .bub .act{margin-top:8px;padding-top:8px;border-top:1px dashed #EBE4D9;font-size:12.5px;font-weight:800;color:#B5651D;letter-spacing:-.02em}
+  .ctrl{display:flex;gap:7px;margin-top:11px}
+  .ghost{
+    flex:1;font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;
+    color:var(--ink2);background:#fff;border:1.5px solid var(--line2);border-radius:12px;
+    padding:10px 8px;cursor:pointer;
+  }
+  .ghost:active{background:#F4F6FA}
+
+  /* ---------- flow strip ---------- */
+  .flow{
+    margin:20px 0 0;padding:14px 14px 13px;
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+  }
+  .flow .ft{font-size:12.5px;font-weight:900;color:var(--ink2);margin-bottom:10px;letter-spacing:-.02em}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;align-items:start}
+  .steps .s{text-align:center;position:relative}
+  .steps .s .n{
+    width:23px;height:23px;margin:0 auto 5px;border-radius:50%;background:var(--blue-soft);color:var(--blue-d);
+    font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  }
+  .steps .s .lt{font-size:11px;font-weight:800;color:var(--ink2);line-height:1.32;word-break:keep-all;letter-spacing:-.02em}
+  .steps .s .sm{font-size:10px;color:var(--muted);font-weight:600;line-height:1.3;word-break:keep-all}
+  .steps .s:not(:last-child)::after{
+    content:"";position:absolute;top:11px;right:-3px;width:6px;height:1.5px;background:#D7DEEB;
+  }
+
+  /* ---------- owner example ---------- */
+  .owner{margin-top:16px}
+  .owner .oh{display:flex;align-items:center;gap:8px;margin:0 2px 9px}
+  .owner .oh .ht{font-size:15px;font-weight:900;letter-spacing:-.03em}
+  .owner .oh .hs{
+    margin-left:auto;font-size:10.5px;font-weight:800;color:#8A7C65;
+    background:#FBF3E4;border-radius:99px;padding:3px 8px;white-space:nowrap;
+  }
+  .owner .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 13px;
+    box-shadow:var(--shadow);
+  }
+  .owner .note{
+    margin:8px 2px 0;font-size:11.5px;line-height:1.5;color:var(--muted);font-weight:600;word-break:keep-all;
+  }
+
+  footer{
+    margin:24px 4px 0;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11.5px;line-height:1.6;color:var(--muted);font-weight:600;text-align:center;word-break:keep-all;
+  }
+  footer b{color:var(--ink2);font-weight:800}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="badge-bar">
+    <span class="dot"></span>
+    <span>[데모 체험 화면] 부재중 30초 자동 응답 예시 · 누수/설비 업종</span>
+  </div>
+
+  <!-- ===== 고객이 받는 화면 ===== -->
+  <section class="phone" aria-label="고객이 받는 첫 화면">
+    <div class="msg-top">
+      <div class="who">
+        <div class="logo" aria-hidden="true">누수</div>
+        <div class="shop">○○누수설비</div>
+        <div class="tag">부재중 1건</div>
+      </div>
+      <div class="msg-bubble">
+        <p class="q">방금 전화 주셨나요?</p>
+        <p class="a">지금 현장 작업 중이라 30초만 남겨주시면 작업 끝나는 대로 바로 전화드리겠습니다.</p>
+      </div>
+    </div>
+
+    <form class="form" id="f" novalidate>
+      <div class="meta">
+        <span class="t">4개만 고르면 접수 끝</span>
+        <span class="tm">약 30초</span>
+      </div>
+
+      <div class="field" role="group" aria-labelledby="l1">
+        <div class="lab"><span class="n">1</span><span class="tx" id="l1">어떤 증상인가요?</span></div>
+        <div class="chips c2-3" id="g1">
+          <button type="button" class="chip" data-g="symptom" data-v="천장·벽 누수" aria-pressed="false">천장·벽 누수</button>
+          <button type="button" class="chip" data-g="symptom" data-v="화장실·베란다 방수" aria-pressed="false">화장실·베란다<br>방수</button>
+          <button type="button" class="chip" data-g="symptom" data-v="하수구·배관 막힘" aria-pressed="false">하수구·배관<br>막힘</button>
+          <button type="button" class="chip" data-g="symptom" data-v="기타 설비" aria-pressed="false">기타 설비</button>
+        </div>
+      </div>
+
+      <div class="field" role="group" aria-labelledby="l2">
+        <div class="lab"><span class="n">2</span><span class="tx" id="l2">건물 형태</span></div>
+        <div class="chips" id="g2">
+          <button type="button" class="chip" data-g="building" data-v="아파트" aria-pressed="false">아파트</button>
+          <button type="button" class="chip" data-g="building" data-v="빌라" aria-pressed="false">빌라</button>
+          <button type="button" class="chip" data-g="building" data-v="주택" aria-pressed="false">주택</button>
+          <button type="button" class="chip" data-g="building" data-v="상가" aria-pressed="false">상가</button>
+        </div>
+      </div>
+
+      <div class="field" role="group" aria-labelledby="l3">
+        <div class="lab"><span class="n">3</span><span class="tx" id="l3">희망 방문 시기</span></div>
+        <div class="chips c3" id="g3">
+          <button type="button" class="chip" data-g="when" data-v="오늘 긴급" aria-pressed="false">오늘 긴급<span class="em">누수 중</span></button>
+          <button type="button" class="chip" data-g="when" data-v="내일" aria-pressed="false">내일</button>
+          <button type="button" class="chip" data-g="when" data-v="이번 주" aria-pressed="false">이번 주</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="lab"><span class="n">4</span><span class="tx"><label for="tel">연락처</label></span></div>
+        <input class="input" id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="off"
+               placeholder="010-0000-0000 (예시 번호를 넣어 보세요)" maxlength="20">
+        <div class="hint">이 데모에서는 실제로 전송·저장되지 않습니다.</div>
+      </div>
+
+      <button class="cta" id="send" type="submit" disabled>30초 접수 완료하기</button>
+      <div class="under">영업시간 외에도 접수만은 자동으로 됩니다</div>
+
+      <div class="result" id="result" hidden aria-live="polite">
+        <div class="done">
+          <div class="ok" aria-hidden="true">✓</div>
+          <div>
+            <div class="dt">접수 완료!</div>
+            <div class="ds">사장님 카톡으로 이렇게 정리되어 전송됩니다</div>
+          </div>
+        </div>
+        <div class="kakao">
+          <div class="kt"><span class="sq" aria-hidden="true"></span>사장님 카톡 도착 내용</div>
+          <div class="bub" id="sum"></div>
+          <div class="bub">
+            <div class="hd">부재중 전화 1건 회수</div>
+            <div>작업 끝나고 바로 전화드리면 됩니다. 문의는 고객 화면에서 접수까지 끝났습니다.</div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <button type="button" class="ghost" id="copy">요약 복사</button>
+          <button type="button" class="ghost" id="again">다시 체험</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== 흐름 ===== -->
+  <section class="flow" aria-label="작동 흐름">
+    <div class="ft">부재중 전화가 오면 이렇게 흘러갑니다</div>
+    <div class="steps">
+      <div class="s"><div class="n">1</div><div class="lt">부재중 전화</div><div class="sm">작업 중<br>못 받음</div></div>
+      <div class="s"><div class="n">2</div><div class="lt">30초 내<br>문자 발송</div><div class="sm">고객에게<br>링크</div></div>
+      <div class="s"><div class="n">3</div><div class="lt">고객 접수</div><div class="sm">4개 선택<br>+ 연락처</div></div>
+      <div class="s"><div class="n">4</div><div class="lt">사장님<br>카톡 도착</div><div class="sm">정리된<br>요약</div></div>
+    </div>
+  </section>
+
+  <!-- ===== 사장님 수신 예시 ===== -->
+  <section class="owner" aria-label="사장님께 전송되는 카톡 요약 예시">
+    <div class="oh">
+      <div class="ht">사장님께 전송되는 카톡 요약 예시</div>
+      <div class="hs">받는 화면</div>
+    </div>
+    <div class="card">
+      <div class="kakao">
+        <div class="kt"><span class="sq" aria-hidden="true"></span>카톡 알림 · 오후 10:14</div>
+        <div class="bub">
+          <div class="hd">[부재중 문의 접수] 하수구·배관 막힘</div>
+          <div class="kv"><span class="k">건물</span><span class="v">빌라</span></div>
+          <div class="kv"><span class="k">방문 희망</span><span class="v">오늘 긴급 (누수 중)</span></div>
+          <div class="kv"><span class="k">연락처</span><span class="v">010-0000-0000</span></div>
+          <div class="kv"><span class="k">접수 시각</span><span class="v">오후 10:13</span></div>
+          <div class="act">→ 작업 끝나고 바로 전화 1건</div>
+        </div>
+      </div>
+      <p class="note">고객이 링크를 열고 30초 안에 남긴 내용이 위처럼 한 건으로 정리됩니다. 문자·카톡 대화를 주고받을 필요가 없습니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <b>데모 화면입니다.</b> 입력한 내용은 어디에도 전송·저장되지 않고 화면에만 표시됩니다.<br>
+    ㈜고메트립 · 남호정
+  </footer>
+</div>
+
+<script>
+(function(){
+  var state = {symptom:"", building:"", when:"", tel:""};
+  var form = document.getElementById('f');
+  var send = document.getElementById('send');
+  var tel  = document.getElementById('tel');
+  var result = document.getElementById('result');
+  var sum = document.getElementById('sum');
+
+  function pad(n){return n<10?'0'+n:''+n;}
+
+  function digits(v){return (v||'').replace(/[^0-9]/g,'');}
+
+  function fmtTel(v){
+    var d = digits(v).slice(0,11);
+    if(d.length<=3) return d;
+    if(d.length<=7) return d.slice(0,3)+'-'+d.slice(3);
+    if(d.length<=10) return d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(d.length-4);
+    return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7,11);
+  }
+
+  function ready(){
+    return state.symptom && state.building && state.when && digits(state.tel).length >= 9;
+  }
+
+  function refresh(){
+    send.disabled = !ready();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(btn){
+    btn.addEventListener('click', function(){
+      var g = btn.dataset.g;
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-g="'+g+'"]'), function(b){
+        b.setAttribute('aria-pressed', b===btn ? 'true' : 'false');
+      });
+      state[g] = btn.dataset.v;
+      if(result.hidden === false){ /* keep result but do not auto-update until resubmit */ }
+      refresh();
+    });
+  });
+
+  tel.addEventListener('input', function(){
+    var atEnd = tel.selectionStart === tel.value.length;
+    var f = fmtTel(tel.value);
+    tel.value = f;
+    if(atEnd){ try{ tel.setSelectionRange(f.length, f.length); }catch(e){} }
+    state.tel = f;
+    refresh();
+  });
+
+  function nowKst(){
+    var d = new Date();
+    var ap = d.getHours() < 12 ? '오전' : '오후';
+    var h = d.getHours() % 12; if(h === 0) h = 12;
+    return {ap:ap, h:h, m:pad(d.getMinutes()), hh:pad(h)};
+  }
+
+  function buildSummary(){
+    var t = nowKst();
+    return '<div class="kv"><span class="k">증상</span><span class="v">'+esc(state.symptom)+'</span></div>'+
+           '<div class="kv"><span class="k">건물</span><span class="v">'+esc(state.building)+'</span></div>'+
+           '<div class="kv"><span class="k">방문 희망</span><span class="v">'+esc(state.when)+'</span></div>'+
+           '<div class="kv"><span class="k">연락처</span><span class="v">'+esc(state.tel)+'</span></div>'+
+           '<div class="kv"><span class="k">접수 시각</span><span class="v">'+t.ap+' '+t.h+':'+t.m+'</span></div>';
+  }
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!ready()) return;
+    sum.innerHTML = '<div class="hd">[부재중 문의 접수] '+esc(state.symptom)+'</div>' + buildSummary();
+    result.hidden = false;
+    result.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  document.getElementById('again').addEventListener('click', function(){
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function(b){ b.setAttribute('aria-pressed','false'); });
+    state.symptom = state.building = state.when = state.tel = '';
+    tel.value = '';
+    result.hidden = true;
+    refresh();
+    window.scrollTo({top:0, behavior:'smooth'});
+    tel.focus({preventScroll:true});
+  });
+
+  document.getElementById('copy').addEventListener('click', function(){
+    var t = nowKst();
+    var txt = '[부재중 문의 접수] '+state.symptom+'\n'+
+              '· 건물: '+state.building+'\n'+
+              '· 방문 희망: '+state.when+'\n'+
+              '· 연락처: '+state.tel+'\n'+
+              '· 접수 시각: '+t.ap+' '+t.h+':'+t.m;
+    var btn = this;
+    function done(){ var o = btn.textContent; btn.textContent = '복사됨'; setTimeout(function(){btn.textContent=o;},1200); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){});
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
